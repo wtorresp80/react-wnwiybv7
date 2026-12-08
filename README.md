@@ -12,7 +12,8 @@ Genera páginas HTML estáticas: cargan rápido y Google, WhatsApp y Facebook pu
 | Datos de la cuenta para donaciones      | `src/data/sitio.ts` → `donaciones`        |
 | Visión y misión                         | `src/components/Identidad.astro`          |
 | Texto de "¿Quiénes somos?"              | `src/components/Nosotros.astro`           |
-| Fotos                                   | `src/data/sitio.ts` → `fotos`             |
+| Fotos (guardarlas en `public/fotos/`)   | `src/data/sitio.ts` → `fotos`             |
+| Política de privacidad                  | `src/pages/privacidad.astro`              |
 
 ## Publicar un estudio bíblico
 

@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Icono from './Icono.astro';
+import logoIcono from '../assets/logo-icono.png';
 import { fotos } from '../data/sitio';
 
 const valores = [
@@ -15,15 +17,24 @@ const valores = [
       <div class="w-full lg:w-1/2">
         <div class="relative px-4 sm:px-0">
           <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl bg-blue-100" aria-hidden="true"></div>
-          <img
-            src={fotos.comunidad}
-            alt="Personas reunidas en comunidad"
-            loading="lazy"
-            decoding="async"
-            width="900"
-            height="600"
-            class="relative h-[300px] w-full rounded-3xl object-cover shadow-xl md:h-[400px] lg:h-[500px]"
-          />
+          {fotos.comunidad ? (
+            <img
+              src={fotos.comunidad}
+              alt="Congregación de la Iglesia Wesleyana Suba"
+              loading="lazy"
+              decoding="async"
+              width="900"
+              height="600"
+              class="relative h-[300px] w-full rounded-3xl object-cover shadow-xl md:h-[400px] lg:h-[500px]"
+            />
+          ) : (
+            <div class="relative flex h-[300px] w-full flex-col items-center justify-center gap-6 rounded-3xl bg-white p-10 shadow-xl md:h-[400px] lg:h-[500px]">
+              <Image src={logoIcono} alt="" width={240} class="h-32 w-32 object-contain md:h-40 md:w-40" loading="lazy" />
+              <p class="text-center text-2xl font-black uppercase leading-tight text-azul md:text-3xl">
+                Lugar de <span class="text-celeste-fuerte">Provisión</span><br />y Crecimiento
+              </p>
+            </div>
+          )}
         </div>
       </div>
 

@@ -12,7 +12,8 @@ export const iglesia = {
 
   // WhatsApp: escribe el número con indicativo y sin espacios, p. ej. '573001234567'.
   // Mientras esté vacío, el botón de WhatsApp no aparece en la página.
-  whatsapp: '',
+  whatsapp: '573044097579',
+  telefonoVisible: '+57 304 409 7579',
 
   direccion: {
     calle: 'Cra. 99a #135-06',
@@ -28,6 +29,17 @@ export const iglesia = {
     { nombre: 'Facebook', icono: 'facebook', url: 'https://www.facebook.com/IglesiaIWS/' },
   ],
 } as const;
+
+// ------------------------------------------------------------
+//  RESPONSABLE DEL TRATAMIENTO DE DATOS (política de privacidad)
+// ------------------------------------------------------------
+export const privacidad = {
+  responsable: 'Iglesia Wesleyana Distrito Central',
+  nit: '900.302.800-7',
+  domicilio: 'Bogotá, Colombia',
+  atiende: 'El equipo pastoral de la Iglesia Wesleyana Suba',
+  vigenteDesde: '8 de diciembre de 2026',
+};
 
 // ------------------------------------------------------------
 //  HORARIOS
@@ -99,20 +111,20 @@ export const donaciones = {
   llave: '0090866521',
   titular: 'Iglesia Wesleyana Distrito Central',
   nit: '900302800',
-  // Texto que explica el titular de la cuenta (confírmalo antes de publicar).
+  // Texto que explica el titular de la cuenta.
   notaTitular:
     'La cuenta está a nombre de la Iglesia Wesleyana Distrito Central, a la cual pertenece nuestra congregación.',
 };
 
 // ------------------------------------------------------------
 //  FOTOS
-//  Reemplaza estas fotos de stock por fotos reales de la iglesia.
-//  Guárdalas en src/assets/fotos/ y cambia la importación en
-//  src/components/Hero.astro y src/components/Nosotros.astro.
+//  Mientras no haya fotos reales, se muestra el diseño sin foto.
+//  Para agregarlas: guárdalas en public/fotos/ y escribe aquí la ruta,
+//  por ejemplo heroFondo: '/fotos/culto.jpg'.
+//  (No usamos fotos alojadas en otros sitios para no enviar datos de
+//  los visitantes a terceros.)
 // ------------------------------------------------------------
-export const fotos = {
-  heroFondo:
-    'https://images.unsplash.com/photo-1438232992991-995b7058bbb3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=70',
-  comunidad:
-    'https://images.unsplash.com/photo-1510590337019-5ef8d3d32116?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=75',
+export const fotos: { heroFondo: string | null; comunidad: string | null } = {
+  heroFondo: null,
+  comunidad: null,
 };
