@@ -4,10 +4,6 @@ import Icono from './Icono.astro';
 import logoIcono from '../assets/logo-icono.png';
 import { iglesia } from '../data/sitio';
 
-interface Props {
-  inicio?: boolean;
-}
-const { inicio = false } = Astro.props;
 const anio = new Date().getFullYear();
 const { direccion: d } = iglesia;
 ---
@@ -69,7 +65,7 @@ const { direccion: d } = iglesia;
               </span>
               <span class="text-center text-base md:text-left md:text-sm">
                 <span class="block font-semibold text-white group-hover:underline">WhatsApp</span>
-                <span class="block">Escríbenos</span>
+                <span class="block">{iglesia.telefonoVisible}</span>
               </span>
             </a>
           )}
@@ -106,9 +102,9 @@ const { direccion: d } = iglesia;
     <div class="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-gray-300 md:flex-row">
       <p class="text-center md:text-left">&copy; {anio} {iglesia.nombre}. Todos los derechos reservados.</p>
       <div class="flex flex-col items-center gap-2 md:flex-row md:gap-6">
-        <button type="button" data-abrir="modal-privacidad" class="underline decoration-white/30 underline-offset-4 transition-colors hover:text-white">
-          Políticas de privacidad
-        </button>
+        <a href="/privacidad/" class="underline decoration-white/30 underline-offset-4 transition-colors hover:text-white">
+          Política de privacidad
+        </a>
         <span class="hidden text-xs uppercase tracking-widest md:block" aria-hidden="true">|</span>
         <p class="text-center text-xs uppercase tracking-widest md:text-right">{iglesia.lema}</p>
       </div>

@@ -4,8 +4,6 @@ import { iglesia } from '../data/sitio';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ModalDonaciones from '../components/ModalDonaciones.astro';
-import ModalPrivacidad from '../components/ModalPrivacidad.astro';
-import AvisoCookies from '../components/AvisoCookies.astro';
 import BotonWhatsApp from '../components/BotonWhatsApp.astro';
 
 interface Props {
@@ -38,6 +36,7 @@ const datosEstructurados = {
   logo: new URL('/apple-touch-icon.png', Astro.site).href,
   image: imagenSocial.href,
   email: iglesia.correo,
+  telephone: iglesia.telefonoVisible,
   address: {
     '@type': 'PostalAddress',
     streetAddress: iglesia.direccion.calle,
@@ -87,14 +86,12 @@ const datosEstructurados = {
     <main id="contenido">
       <slot />
     </main>
-    <Footer inicio={inicio} />
+    <Footer />
     <ModalDonaciones />
-    <ModalPrivacidad />
-    <AvisoCookies />
     <BotonWhatsApp />
 
     <script>
-      // Abre y cierra las ventanas (donaciones y privacidad) con <dialog>.
+      // Abre y cierra la ventana de donaciones (<dialog>).
       document.querySelectorAll<HTMLElement>('[data-abrir]').forEach((boton) => {
         boton.addEventListener('click', () => {
           const dialogo = document.getElementById(boton.dataset.abrir!) as HTMLDialogElement | null;
