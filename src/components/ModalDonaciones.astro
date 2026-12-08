@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import Icono from './Icono.astro';
+import qr from '../assets/qr-bancolombia.jpeg';
+import { donaciones as d, iglesia } from '../data/sitio';
+
+const filas = [
+  { etiqueta: 'Banco', valor: d.banco },
+  { etiqueta: 'Tipo de cuenta', valor: d.tipoCuenta },
+  { etiqueta: 'Número de cuenta', valor: d.numeroCuenta, copiar: true },
+  { etiqueta: 'Llave Bancolombia', valor: d.llave, copiar: true },
+  { etiqueta: 'A nombre de', valor: d.titular },
+  { etiqueta: 'NIT', valor: d.nit, copiar: true },
+];
+---
+<dialog
+  id="modal-donaciones"
+  aria-labelledby="titulo-donaciones"
+  class="m-auto max-h-[88vh] w-[calc(100%-2rem)] max-w-lg overflow-hidden rounded-2xl p-0 shadow-2xl"
+>
+  <div class="flex max-h-[88vh] flex-col">
+    <div class="flex shrink-0 items-center justify-between border-b border-gray-200 bg-blue-50 p-4 sm:p-6">
+      <h2 id="titulo-donaciones" class="flex items-center gap-3 text-xl font-bold text-azul md:text-2xl">
+        <Icono nombre="gift" class="h-6 w-6 text-celeste" />Donaciones
+      </h2>
+      <button type="button" data-cerrar class="rounded-full p-2 text-azul transition-colors hover:bg-gray-200" aria-label="Cerrar donaciones">
+        <Icono nombre="x" class="h-6 w-6" />
+      </button>
+    </div>
+
+    <div class="space-y-5 overflow-y-auto p-4 text-gray-700 sm:p-6 md:p-8">
+      <figure class="text-center">
+        <blockquote class="text-base font-medium text-azul sm:text-lg">
+          “Cada uno dé como propuso en su corazón: no con tristeza, ni por necesidad, porque Dios ama al dador alegre.”
+        </blockquote>
+        <figcaption class="mt-1 text-xs text-gray-500 sm:text-sm">2 Corintios 9:7 (RVR1960)</figcaption>
+      </figure>
+
+      <div class="space-y-4 rounded-xl border border-gray-200 bg-gray-50 p-3 sm:p-4">
+        <h3 class="border-b pb-2 text-center text-base font-bold text-azul sm:text-lg">Transferencia o código QR</h3>
+        <div class="flex justify-center">
+          <Image
+            src={qr}
+            alt="Código QR para donar por Bancolombia a la Iglesia Wesleyana"
+            width={250}
+            class="w-full max-w-[200px] rounded-xl border border-gray-200 object-contain shadow-sm sm:max-w-[250px]"
+            loading="lazy"
+          />
+        </div>
+
+        <dl class="space-y-2 border-t border-gray-200 pt-3">
+          {filas.map((f) => (
+            <div class="flex items-center justify-between gap-3 text-sm sm:text-base">
+              <dt class="font-semibold">{f.etiqueta}:</dt>
+              <dd class="flex items-center gap-2 text-right">
+                {f.copiar ? (
+                  <>
+                    <span class="rounded border border-gray-300 bg-white px-2 py-1 font-mono">{f.valor}</span>
+                    <button
+                      type="button"
+                      class="boton-copiar rounded-lg p-1.5 text-celeste-texto transition-colors hover:bg-blue-100"
+                      data-valor={f.valor}
+                      aria-label={`Copiar ${f.etiqueta.toLowerCase()}`}
+                    >
+                      <span class="icono-copiar"><Icono nombre="copy" class="h-4 w-4" /></span>
+                      <span class="icono-copiado hidden"><Icono nombre="check" class="h-4 w-4" /></span>
+                    </button>
+                  </>
+                ) : (
+                  <span>{f.valor}</span>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        {d.notaTitular && <p class="text-center text-xs text-gray-500 sm:text-sm">{d.notaTitular}</p>}
+      </div>
+
+      <p class="text-center text-xs text-gray-500 sm:text-sm">
+        Para solicitar un certificado de donación, envía el comprobante de tu transferencia a
+        <a href={`mailto:${iglesia.correo}?subject=Certificado%20de%20donaci%C3%B3n`} class="font-semibold text-celeste-texto underline">{iglesia.correo}</a>.
+      </p>
+      <p class="sr-only" aria-live="polite" id="aviso-copiado"></p>
+    </div>
+
+    <div class="flex shrink-0 justify-center border-t border-gray-200 bg-gray-50 p-4">
+      <button type="button" data-cerrar class="w-full rounded-full bg-celeste-fuerte px-8 py-3 font-bold text-white transition-opacity hover:opacity-90">
+        Cerrar
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const aviso = document.getElementById('aviso-copiado')!;
+  document.querySelectorAll<HTMLButtonElement>('.boton-copiar').forEach((boton) => {
+    boton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(boton.dataset.valor!);
+        boton.querySelector('.icono-copiar')!.classList.add('hidden');
+        boton.querySelector('.icono-copiado')!.classList.remove('hidden');
+        aviso.textContent = 'Copiado';
+        setTimeout(() => {
+          boton.querySelector('.icono-copiar')!.classList.remove('hidden');
+          boton.querySelector('.icono-copiado')!.classList.add('hidden');
+          aviso.textContent = '';
+        }, 2000);
+      } catch {
+        /* El navegador no permitió copiar; el número sigue visible. */
+      }
+    });
+  });
+</script>

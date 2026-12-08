@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import Icono from './Icono.astro';
+import logoIcono from '../assets/logo-icono.png';
+import { iglesia } from '../data/sitio';
+
+interface Props {
+  inicio?: boolean;
+}
+const { inicio = false } = Astro.props;
+const anio = new Date().getFullYear();
+const { direccion: d } = iglesia;
+---
+<footer id="contacto" class="relative bg-azul pt-20 pb-8 text-white" aria-labelledby="titulo-contacto">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <h2 id="titulo-contacto" class="sr-only">Contacto</h2>
+    <div class="mb-16 grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-16">
+      <div class="space-y-6">
+        <div class="mx-auto flex w-max flex-col items-center gap-2 rounded-2xl border border-blue-100 bg-blue-50 p-6 text-center md:mx-0 md:items-start md:text-left">
+          <Image src={logoIcono} alt="" width={160} class="h-20 w-20 object-contain md:h-16 md:w-16" loading="lazy" />
+          <p class="mt-2 text-xl leading-tight font-black uppercase text-celeste-fuerte md:text-2xl">
+            Lugar de Provisión<br /><span class="text-base font-semibold text-azul">y Crecimiento</span>
+          </p>
+        </div>
+        <p class="text-center text-base leading-relaxed text-gray-300 md:text-left md:text-sm">
+          Transformando vidas a través del amor de Jesús en nuestra ciudad. Un lugar donde tu familia puede crecer.
+        </p>
+      </div>
+
+      <div class="space-y-6 text-center md:text-left">
+        <h3 class="inline-block border-b-2 border-celeste pb-1 text-lg font-bold uppercase tracking-wider">Visítanos y contáctanos</h3>
+        <div class="space-y-6 text-gray-300">
+          <a
+            href={d.mapa}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex flex-col items-center gap-4 transition-opacity hover:opacity-80 md:flex-row md:items-start"
+          >
+            <span class="mt-1 shrink-0 rounded-full bg-white/10 p-2 transition-colors group-hover:bg-white/20">
+              <Icono nombre="pin" class="h-5 w-5 text-celeste" />
+            </span>
+            <address class="text-center text-base not-italic md:text-left md:text-sm">
+              <span class="block font-semibold text-white group-hover:underline">Dirección (abrir en Google Maps)</span>
+              <span class="block">{d.calle}</span>
+              <span class="block">{d.barrio}, {d.ciudad}, {d.pais}</span>
+            </address>
+          </a>
+          <a
+            href={`mailto:${iglesia.correo}`}
+            class="group flex flex-col items-center gap-4 border-t border-white/10 pt-4 transition-opacity hover:opacity-80 md:flex-row md:items-start"
+          >
+            <span class="mt-1 shrink-0 rounded-full bg-white/10 p-2 transition-colors group-hover:bg-white/20">
+              <Icono nombre="mail" class="h-5 w-5 text-celeste" />
+            </span>
+            <span class="text-center text-base md:text-left md:text-sm">
+              <span class="block font-semibold text-white group-hover:underline">Correo electrónico</span>
+              <span class="block break-all">{iglesia.correo}</span>
+            </span>
+          </a>
+          {iglesia.whatsapp && (
+            <a
+              href={`https://wa.me/${iglesia.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex flex-col items-center gap-4 border-t border-white/10 pt-4 transition-opacity hover:opacity-80 md:flex-row md:items-start"
+            >
+              <span class="mt-1 shrink-0 rounded-full bg-white/10 p-2 transition-colors group-hover:bg-white/20">
+                <Icono nombre="whatsapp" class="h-5 w-5 text-celeste" />
+              </span>
+              <span class="text-center text-base md:text-left md:text-sm">
+                <span class="block font-semibold text-white group-hover:underline">WhatsApp</span>
+                <span class="block">Escríbenos</span>
+              </span>
+            </a>
+          )}
+        </div>
+      </div>
+
+      <div class="space-y-6 text-center md:text-left">
+        <h3 class="inline-block border-b-2 border-celeste pb-1 text-lg font-bold uppercase tracking-wider">Síguenos</h3>
+        <ul class="flex justify-center gap-4 md:justify-start">
+          {iglesia.redes.map((r) => (
+            <li>
+              <a
+                href={r.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${r.nombre} de ${iglesia.nombre}`}
+                class="block rounded-full bg-celeste-fuerte p-3 shadow-lg transition-all hover:-translate-y-1"
+              >
+                <Icono nombre={r.icono} class="h-6 w-6 text-white" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          data-abrir="modal-donaciones"
+          class="mx-auto flex items-center gap-2 rounded-full border-2 border-white/30 px-6 py-3 font-bold text-white transition-colors hover:bg-white/10 md:mx-0"
+        >
+          <Icono nombre="gift" class="h-5 w-5" />Apoya nuestra obra
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-gray-300 md:flex-row">
+      <p class="text-center md:text-left">&copy; {anio} {iglesia.nombre}. Todos los derechos reservados.</p>
+      <div class="flex flex-col items-center gap-2 md:flex-row md:gap-6">
+        <button type="button" data-abrir="modal-privacidad" class="underline decoration-white/30 underline-offset-4 transition-colors hover:text-white">
+          Políticas de privacidad
+        </button>
+        <span class="hidden text-xs uppercase tracking-widest md:block" aria-hidden="true">|</span>
+        <p class="text-center text-xs uppercase tracking-widest md:text-right">{iglesia.lema}</p>
+      </div>
+    </div>
+  </div>
+</footer>

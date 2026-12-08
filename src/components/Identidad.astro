@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import Icono from './Icono.astro';
+import logoIcono from '../assets/logo-icono.png';
+
+const vision = {
+  texto:
+    'Ser una Iglesia que funcione como un lugar de provisión y crecimiento. Donde cada persona encuentre en Dios todo lo necesario para su vida, y un espacio de crecimiento constante que forme creyentes maduros, firmes en su fe y comprometidos con el propósito de Cristo.',
+  pilares: [
+    { icono: 'logo', texto: 'Provisión y Crecimiento' },
+    { icono: 'users', texto: 'Comunidad Integral' },
+    { icono: 'heart', texto: 'Firmes en la Fe' },
+    { icono: 'compass', texto: 'Propósito de Cristo' },
+  ],
+};
+
+const mision = {
+  texto:
+    'Guiar a las personas a una relación genuina con Dios, supliendo sus necesidades espirituales a través de la Palabra, la oración y la comunidad; acompañándolas en el proceso de crecimiento integral que transforme sus vidas, desarrollando carácter, propósito y servicio.',
+  pilares: [
+    { icono: 'users', texto: 'Guiar a otros' },
+    { icono: 'book', texto: 'Enseñar la Palabra' },
+    { icono: 'heart', texto: 'Acompañar el crecimiento' },
+    { icono: 'target', texto: 'Desarrollar carácter' },
+  ],
+};
+
+const tarjetas = [
+  { titulo: 'Visión', icono: 'target', borde: 'border-celeste', iconoColor: 'text-celeste', pilarTexto: 'text-celeste-texto', pilarIcono: 'text-azul', ...vision },
+  { titulo: 'Misión', icono: 'compass', borde: 'border-azul', iconoColor: 'text-azul', pilarTexto: 'text-azul', pilarIcono: 'text-celeste', ...mision },
+];
+---
+<section id="identidad" class="overflow-hidden bg-white py-20 md:py-24" aria-labelledby="titulo-identidad">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mb-16 space-y-4 text-center">
+      <h2 id="titulo-identidad" class="text-3xl font-extrabold uppercase tracking-wide text-azul md:text-4xl">Nuestra identidad</h2>
+      <div class="mx-auto h-1.5 w-24 rounded-full bg-celeste" aria-hidden="true"></div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-12">
+      {tarjetas.map((t) => (
+        <article class="relative rounded-3xl border-2 border-gris-claro p-8 transition-all hover:shadow-xl">
+          <h3 class:list={['absolute -top-6 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border-2 bg-white px-6 py-2', t.borde]}>
+            <Icono nombre={t.icono} class:list={['h-6 w-6', t.iconoColor]} />
+            <span class="text-sm font-bold uppercase tracking-widest text-azul">{t.titulo}</span>
+          </h3>
+          <div class="mt-4 space-y-6 text-center">
+            <blockquote class="text-lg leading-relaxed text-gray-700 italic md:text-xl">“{t.texto}”</blockquote>
+            <ul class="grid grid-cols-2 gap-4 border-t border-gray-100 pt-6">
+              {t.pilares.map((p) => (
+                <li class="flex flex-col items-center p-3 text-center">
+                  {p.icono === 'logo'
+                    ? <Image src={logoIcono} alt="" width={64} class="mb-2 h-8 w-8 object-contain opacity-80" />
+                    : <Icono nombre={p.icono} class:list={['mb-2 h-8 w-8 opacity-80', t.pilarIcono]} />}
+                  <span class:list={['text-xs font-bold uppercase', t.pilarTexto]}>{p.texto}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
