@@ -1,0 +1,115 @@
+---
+import '../styles/global.css';
+import { iglesia } from '../data/sitio';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ModalDonaciones from '../components/ModalDonaciones.astro';
+import BotonWhatsApp from '../components/BotonWhatsApp.astro';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  tipo?: 'website' | 'article';
+  /** true en la página de inicio: los enlaces del menú son anclas (#horarios). */
+  inicio?: boolean;
+}
+
+const {
+  titulo,
+  descripcion = iglesia.descripcion,
+  tipo = 'website',
+  inicio = false,
+} = Astro.props;
+
+const tituloCompleto = titulo
+  ? `${titulo} | ${iglesia.nombre}`
+  : `${iglesia.nombre} | ${iglesia.lema}`;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+const imagenSocial = new URL('/og-image.png', Astro.site);
+
+const datosEstructurados = {
+  '@context': 'https://schema.org',
+  '@type': 'Church',
+  name: iglesia.nombre,
+  alternateName: iglesia.lema,
+  url: iglesia.url,
+  logo: new URL('/apple-touch-icon.png', Astro.site).href,
+  image: imagenSocial.href,
+  email: iglesia.correo,
+  telephone: iglesia.telefonoVisible,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: iglesia.direccion.calle,
+    addressLocality: `${iglesia.direccion.barrio}, ${iglesia.direccion.ciudad}`,
+    addressCountry: 'CO',
+  },
+  sameAs: iglesia.redes.map((r) => r.url),
+};
+---
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    <meta name="theme-color" content="#13436b" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Vista previa al compartir (WhatsApp, Facebook, etc.) -->
+    <meta property="og:type" content={tipo} />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content={iglesia.nombre} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagenSocial} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`Logo de ${iglesia.nombre}, ${iglesia.lema}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(datosEstructurados)} />
+  </head>
+  <body class="min-h-screen bg-white font-sans text-gray-800 antialiased selection:bg-blue-100">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-azul focus:px-5 focus:py-3 focus:font-bold focus:text-white"
+    >
+      Saltar al contenido
+    </a>
+    <Header inicio={inicio} />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer />
+    <ModalDonaciones />
+    <BotonWhatsApp />
+
+    <script>
+      // Abre y cierra la ventana de donaciones (<dialog>).
+      document.querySelectorAll<HTMLElement>('[data-abrir]').forEach((boton) => {
+        boton.addEventListener('click', () => {
+          const dialogo = document.getElementById(boton.dataset.abrir!) as HTMLDialogElement | null;
+          if (!dialogo) return;
+          dialogo.showModal();
+          document.body.classList.add('sin-scroll');
+        });
+      });
+      document.querySelectorAll<HTMLDialogElement>('dialog').forEach((dialogo) => {
+        dialogo.addEventListener('close', () => document.body.classList.remove('sin-scroll'));
+        // Cerrar al tocar fuera de la ventana
+        dialogo.addEventListener('click', (e) => {
+          if (e.target === dialogo) dialogo.close();
+        });
+        dialogo.querySelectorAll('[data-cerrar]').forEach((b) =>
+          b.addEventListener('click', () => dialogo.close())
+        );
+      });
+    </script>
+  </body>
+</html>

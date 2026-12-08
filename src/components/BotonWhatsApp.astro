@@ -1,0 +1,17 @@
+---
+// Botón flotante de WhatsApp. Aparece solo cuando hay un número en src/data/sitio.ts.
+import Icono from './Icono.astro';
+import { iglesia } from '../data/sitio';
+const mensaje = encodeURIComponent('Hola, quisiera información sobre la Iglesia Wesleyana Suba.');
+---
+{iglesia.whatsapp && (
+  <a
+    href={`https://wa.me/${iglesia.whatsapp}?text=${mensaje}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Escríbenos por WhatsApp"
+    class="fixed right-5 bottom-5 z-[80] rounded-full bg-[#1f8f4e] p-4 text-white shadow-xl transition-transform hover:scale-105"
+  >
+    <Icono nombre="whatsapp" class="h-7 w-7" />
+  </a>
+)}

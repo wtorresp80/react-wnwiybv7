@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Icono from './Icono.astro';
+import logoCompleto from '../assets/logo-completo.png';
+import { iglesia } from '../data/sitio';
+
+interface Props {
+  inicio?: boolean;
+}
+const { inicio = false } = Astro.props;
+const prefijo = inicio ? '' : '/';
+
+// El enlace "Estudios" aparece solo cuando hay al menos un estudio publicado.
+const estudios = await getCollection('estudios', ({ data }) => import.meta.env.DEV || !data.borrador);
+
+const enlaces = [
+  { nombre: 'Inicio', href: inicio ? '#inicio' : '/' },
+  { nombre: 'Horarios', href: `${prefijo}#horarios` },
+  { nombre: 'Identidad', href: `${prefijo}#identidad` },
+  { nombre: 'Nosotros', href: `${prefijo}#nosotros` },
+  ...(estudios.length > 0 ? [{ nombre: 'Estudios', href: '/estudios/' }] : []),
+  { nombre: 'Contacto', href: `${prefijo}#contacto` },
+];
+---
+<header class="fixed inset-x-0 top-0 z-50 border-b border-gris-claro bg-white/95 shadow-sm backdrop-blur-md">
+  <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Principal">
+    <div class="flex h-20 items-center justify-between md:h-24 lg:h-28">
+      <a href={inicio ? '#inicio' : '/'} class="flex items-center" aria-label={`${iglesia.nombre}, ir al inicio`}>
+        <Image
+          src={logoCompleto}
+          alt=""
+          width={560}
+          class="h-14 w-auto object-contain sm:h-16 md:h-20"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </a>
+
+      <div class="hidden items-center gap-8 lg:flex">
+        {enlaces.map((e) => (
+          <a href={e.href} class="text-sm font-semibold uppercase tracking-wider text-azul transition-opacity hover:opacity-70">
+            {e.nombre}
+          </a>
+        ))}
+        <button
+          type="button"
+          data-abrir="modal-donaciones"
+          class="flex items-center gap-2 rounded-full bg-celeste-fuerte px-5 py-2 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-celeste-texto"
+        >
+          <Icono nombre="gift" class="h-4 w-4" />DONAR
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3 lg:hidden">
+        <button
+          type="button"
+          data-abrir="modal-donaciones"
+          class="flex items-center gap-2 rounded-full bg-celeste-fuerte px-4 py-2 text-sm font-bold text-white shadow-md transition-all active:scale-95"
+        >
+          <Icono nombre="gift" class="h-4 w-4" />DONAR
+        </button>
+        <button
+          type="button"
+          id="boton-menu"
+          class="p-2 text-azul"
+          aria-expanded="false"
+          aria-controls="menu-movil"
+          aria-label="Abrir menú"
+        >
+          <span class="icono-abrir"><Icono nombre="menu" class="h-8 w-8" /></span>
+          <span class="icono-cerrar hidden"><Icono nombre="x" class="h-8 w-8" /></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="menu-movil" class="hidden border-t border-gris-claro bg-white shadow-lg lg:hidden">
+    <div class="space-y-3 px-4 pt-4 pb-6">
+      {enlaces.map((e) => (
+        <a
+          href={e.href}
+          class="block rounded-xl bg-gray-50 px-4 py-4 text-lg font-bold uppercase tracking-wider text-azul active:bg-gray-100"
+        >
+          {e.nombre}
+        </a>
+      ))}
+    </div>
+  </div>
+</header>
+
+<script>
+  const boton = document.getElementById('boton-menu')!;
+  const menu = document.getElementById('menu-movil')!;
+  const alternar = (abrir: boolean) => {
+    menu.classList.toggle('hidden', !abrir);
+    boton.setAttribute('aria-expanded', String(abrir));
+    boton.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
+    boton.querySelector('.icono-abrir')!.classList.toggle('hidden', abrir);
+    boton.querySelector('.icono-cerrar')!.classList.toggle('hidden', !abrir);
+  };
+  boton.addEventListener('click', () => alternar(menu.classList.contains('hidden')));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => alternar(false)));
+</script>

@@ -1,1 +1,11 @@
 node_modules
+dist
+.astro
+.vercel
+.env
+# Generados por scripts/generar-imagenes.mjs
+src/assets/
+public/og-image.png
+public/favicon-32.png
+public/apple-touch-icon.png
+package-lock.json

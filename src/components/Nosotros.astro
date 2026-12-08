@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import Icono from './Icono.astro';
+import logoIcono from '../assets/logo-icono.png';
+import { fotos } from '../data/sitio';
+
+const valores = [
+  'Amor a Dios y al prójimo',
+  'Crecimiento espiritual constante',
+  'Comunidad y compañerismo',
+  'Servicio con excelencia',
+];
+---
+<section id="nosotros" class="bg-gris-claro py-20 md:py-24" aria-labelledby="titulo-nosotros">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-center gap-14 lg:flex-row lg:gap-16">
+      <div class="w-full lg:w-1/2">
+        <div class="relative px-4 sm:px-0">
+          <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl bg-blue-100" aria-hidden="true"></div>
+          {fotos.comunidad ? (
+            <img
+              src={fotos.comunidad}
+              alt="Congregación de la Iglesia Wesleyana Suba"
+              loading="lazy"
+              decoding="async"
+              width="900"
+              height="600"
+              class="relative h-[300px] w-full rounded-3xl object-cover shadow-xl md:h-[400px] lg:h-[500px]"
+            />
+          ) : (
+            <div class="relative flex h-[300px] w-full flex-col items-center justify-center gap-6 rounded-3xl bg-white p-10 shadow-xl md:h-[400px] lg:h-[500px]">
+              <Image src={logoIcono} alt="" width={240} class="h-32 w-32 object-contain md:h-40 md:w-40" loading="lazy" />
+              <p class="text-center text-2xl font-black uppercase leading-tight text-azul md:text-3xl">
+                Lugar de <span class="text-celeste-fuerte">Provisión</span><br />y Crecimiento
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div class="space-y-8 px-2 sm:px-0 lg:w-1/2">
+        <div>
+          <h2 id="titulo-nosotros" class="mb-4 text-3xl font-extrabold uppercase tracking-wide text-azul md:text-4xl">¿Quiénes somos?</h2>
+          <div class="h-1.5 w-20 rounded-full bg-celeste" aria-hidden="true"></div>
+        </div>
+        <div class="space-y-6 text-lg leading-relaxed text-gray-700 md:text-xl">
+          <p>
+            La <strong>Iglesia Wesleyana Suba, Lugar de Provisión y Crecimiento</strong>, es una comunidad cristiana dedicada a exaltar a Jesucristo, anunciar su evangelio y formar discípulos que vivan para la gloria de Dios. Creemos que la iglesia es un refugio donde cada persona puede experimentar <em>la provisión del Señor</em> y ser edificada en la verdad de su Palabra.
+          </p>
+          <p>
+            Nos caracterizamos por la adoración sincera, la enseñanza bíblica sólida y el acompañamiento pastoral cercano. Somos una familia espiritual abierta para niños, jóvenes y adultos que buscan conocer y seguir más profundamente a Jesús.
+          </p>
+        </div>
+        <ul class="mt-8 space-y-4 rounded-2xl bg-white p-6 shadow-sm">
+          {valores.map((v) => (
+            <li class="flex items-center gap-4">
+              <span class="shrink-0 rounded-full bg-gris-claro p-2 shadow-sm">
+                <Icono nombre="heart" class="h-5 w-5 text-celeste" />
+              </span>
+              <span class="text-base font-semibold text-gray-800 md:text-lg">{v}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

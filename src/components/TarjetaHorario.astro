@@ -1,0 +1,41 @@
+---
+import Icono from './Icono.astro';
+import type { Horario } from '../data/sitio';
+
+interface Props {
+  horario: Horario;
+}
+const { horario: h } = Astro.props;
+---
+<article class="flex h-full flex-col rounded-2xl border-b-4 border-celeste bg-white p-7 shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+  <div class="mb-5 flex justify-center">
+    <div class="rounded-2xl bg-celeste/10 p-4">
+      <Icono nombre={h.icono} class="h-8 w-8 text-celeste" />
+    </div>
+  </div>
+  <h3 class="mb-1 text-center text-lg font-black uppercase tracking-wider text-azul">{h.titulo}</h3>
+  <p class="mb-4 text-center text-sm font-semibold text-gray-500">{h.dia}</p>
+  <p class="mb-5 flex items-center justify-center gap-2 rounded-full bg-gray-50 px-4 py-2 text-center text-sm font-bold text-celeste-texto sm:text-base">
+    <Icono nombre="clock" class="h-5 w-5 shrink-0" /><span>{h.hora}</span>
+  </p>
+  {h.porConfirmar && (
+    <p class="mx-auto mb-4 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-amber-800">
+      Por confirmar
+    </p>
+  )}
+  <p class="flex-grow text-center text-sm leading-relaxed text-gray-600 md:text-base">{h.descripcion}</p>
+  {h.nota && <p class="mt-3 text-center text-sm font-semibold text-azul">{h.nota}</p>}
+  {h.enlace && (
+    <div class="mt-4 border-t border-gray-100 pt-4 text-center">
+      <a
+        href={h.enlace.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1 text-sm font-bold text-celeste-texto transition-all hover:-translate-y-0.5 hover:opacity-80 md:text-base"
+      >
+        {h.enlace.texto}<Icono nombre="arrow" class="h-4 w-4" />
+        <span class="sr-only">(se abre en una pestaña nueva)</span>
+      </a>
+    </div>
+  )}
+</article>

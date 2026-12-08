@@ -1,0 +1,29 @@
+---
+import TarjetaHorario from './TarjetaHorario.astro';
+import { horariosSemanales, horariosEspeciales } from '../data/sitio';
+---
+<section id="horarios" class="bg-gris-claro py-20 md:py-24" aria-labelledby="titulo-horarios">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mb-14 space-y-4 text-center">
+      <h2 id="titulo-horarios" class="text-3xl font-extrabold uppercase tracking-wide text-azul md:text-4xl">Nuestros horarios</h2>
+      <div class="mx-auto h-1.5 w-24 rounded-full bg-celeste" aria-hidden="true"></div>
+      <p class="mx-auto mt-4 max-w-2xl px-2 text-lg text-gray-600 md:text-xl">
+        Te esperamos en nuestras reuniones. Hay un lugar especial para ti y tu familia.
+      </p>
+    </div>
+
+    <h3 class="mb-6 text-center text-xl font-bold text-azul">Cada semana</h3>
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+      {horariosSemanales.map((h) => <TarjetaHorario horario={h} />)}
+    </div>
+
+    {horariosEspeciales.length > 0 && (
+      <>
+        <h3 class="mt-14 mb-6 text-center text-xl font-bold text-azul">Otras reuniones</h3>
+        <div class:list={["grid grid-cols-1 gap-6 sm:grid-cols-2", horariosEspeciales.length > 2 ? "lg:grid-cols-3" : "mx-auto max-w-3xl"]}>
+          {horariosEspeciales.map((h) => <TarjetaHorario horario={h} />)}
+        </div>
+      </>
+    )}
+  </div>
+</section>

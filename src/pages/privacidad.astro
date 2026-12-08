@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import { iglesia, privacidad as p } from '../data/sitio';
+const { direccion: d } = iglesia;
+---
+<Base
+  titulo="Política de tratamiento de datos personales"
+  descripcion="Cómo la Iglesia Wesleyana Suba trata los datos personales de quienes visitan su página o se comunican con ella."
+>
+  <article class="pt-32 pb-20 md:pt-40">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <header class="mb-10 space-y-3 border-b border-gray-200 pb-8">
+        <h1 class="text-3xl leading-tight font-extrabold text-azul md:text-4xl">Política de tratamiento de datos personales</h1>
+        <p class="text-sm text-gray-500">
+          Vigente desde el {p.vigenteDesde}. Ley 1581 de 2012 y Decreto 1074 de 2015 (República de Colombia).
+        </p>
+      </header>
+
+      <div class="prose prose-lg max-w-none prose-headings:text-azul prose-a:text-celeste-texto">
+        <h2>1. Responsable</h2>
+        <p>
+          {p.responsable}, NIT {p.nit}, a través de la {iglesia.nombre} «{iglesia.lema}». Domicilio: {p.domicilio}.
+          Dirección: {d.calle}, {d.ciudad}. Correo: <a href={`mailto:${iglesia.correo}`}>{iglesia.correo}</a>.
+          Teléfono y WhatsApp: {iglesia.telefonoVisible}.
+        </p>
+
+        <h2>2. Qué datos tratamos y para qué</h2>
+        <p>
+          Esta página no tiene formularios, no usa cookies ni herramientas de análisis o publicidad, y no conecta tu
+          navegador con servicios de terceros: las imágenes y los tipos de letra se sirven desde nuestro propio sitio.
+        </p>
+        <p>Si nos escribes por WhatsApp, redes sociales o correo, o si haces un aporte, tratamos los datos que tú nos compartas (por ejemplo, tu nombre, número de teléfono, correo, número de identificación y el contenido de tu mensaje) únicamente para:</p>
+        <ul>
+          <li>Responder tus preguntas, peticiones o solicitudes de oración.</li>
+          <li>Informarte sobre los horarios, eventos y actividades de la iglesia.</li>
+          <li>Brindarte acompañamiento pastoral, si lo solicitas.</li>
+          <li>Llevar la contabilidad de los aportes y emitir los certificados de donación que nos pidas.</li>
+        </ul>
+        <p>No vendemos ni compartimos tus datos con terceros, salvo cuando la ley lo exija.</p>
+
+        <h2>3. Alojamiento y enlaces externos</h2>
+        <p>
+          La página está alojada en Vercel Inc., con servidores fuera de Colombia. Como cualquier servidor web, registra
+          datos técnicos de cada visita (como la dirección IP y el tipo de navegador) por razones de seguridad y
+          funcionamiento; nosotros no usamos esos registros para identificarte. Los botones de WhatsApp, YouTube,
+          Instagram, Facebook y Google Maps son enlaces: al abrirlos sales de esta página y se aplican las políticas de
+          privacidad de esos servicios.
+        </p>
+
+        <h2>4. Datos sensibles y menores de edad</h2>
+        <p>
+          Escribirnos puede revelar tus creencias religiosas o, en una petición de oración, información sobre tu salud
+          o tu vida personal; la ley considera estos datos sensibles. No estás obligado a compartirlos y solo los
+          usaremos para responderte y acompañarte. Si eres menor de 18 años, te pedimos que nos contactes con
+          conocimiento de tu padre, madre o acudiente. No publicamos fotografías ni datos de menores de edad sin la
+          autorización de su representante legal.
+        </p>
+
+        <h2>5. Tus derechos</h2>
+        <p>
+          Puedes conocer, actualizar y rectificar tus datos; pedir prueba de tu autorización; saber qué uso les hemos
+          dado; revocar la autorización y pedir que los eliminemos (salvo que la ley nos obligue a conservarlos);
+          acceder a ellos de forma gratuita; y presentar quejas ante la Superintendencia de Industria y Comercio (SIC).
+        </p>
+
+        <h2>6. Cómo ejercerlos</h2>
+        <p>
+          {p.atiende} atiende las consultas y reclamos. Escríbenos a{' '}
+          <a href={`mailto:${iglesia.correo}`}>{iglesia.correo}</a> indicando tu nombre, un dato de contacto y lo que
+          solicitas. Las consultas se responden en máximo 10 días hábiles y los reclamos en máximo 15 días hábiles,
+          prorrogables en los términos de la ley.
+        </p>
+
+        <h2>7. Conservación, visitantes de otros países y cambios</h2>
+        <p>
+          Conservamos tus datos mientras mantengamos contacto contigo o hasta que pidas su eliminación. Los registros de
+          aportes y certificados se conservan durante el tiempo que exigen las normas contables y tributarias. Esta
+          política aplica también a quienes visitan la página desde fuera de Colombia, incluida la Unión Europea, y
+          pueden ejercer sus derechos por el mismo correo. Si cambiamos esta política, publicaremos aquí la nueva
+          versión con su fecha.
+        </p>
+      </div>
+    </div>
+  </article>
+</Base>
