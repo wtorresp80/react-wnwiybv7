@@ -1,19 +1,23 @@
 {
-  "name": "react",
-  "version": "0.0.0",
+  "name": "iglesia-wesleyana-suba",
+  "type": "module",
+  "version": "2.0.0",
   "private": true,
-  "dependencies": {
-    "lucide-react": "^1.7.0",
-    "react": "^18.1.0",
-    "react-dom": "^18.1.0"
-  },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test --env=jsdom",
-    "eject": "react-scripts eject"
+    "imagenes": "node scripts/generar-imagenes.mjs",
+    "dev": "npm run imagenes && astro dev",
+    "build": "npm run imagenes && astro build",
+    "preview": "astro preview"
   },
-  "devDependencies": {
-    "react-scripts": "latest"
+  "dependencies": {
+    "astro": "7.4.14",
+    "@astrojs/sitemap": "3.7.7",
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/vite": "4.3.5",
+    "@tailwindcss/typography": "0.5.20",
+    "sharp": "0.35.6"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }
