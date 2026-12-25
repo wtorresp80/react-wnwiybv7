@@ -1,64 +1,71 @@
 ---
-import { Image } from 'astro:assets';
-import Icono from './Icono.astro';
-import logoIcono from '../assets/logo-icono.png';
+import Hoja from './Hoja.astro';
 
-const vision = {
-  texto:
-    'Ser una Iglesia que funcione como un lugar de provisión y crecimiento. Donde cada persona encuentre en Dios todo lo necesario para su vida, y un espacio de crecimiento constante que forme creyentes maduros, firmes en su fe y comprometidos con el propósito de Cristo.',
-  pilares: [
-    { icono: 'logo', texto: 'Provisión y Crecimiento' },
-    { icono: 'users', texto: 'Comunidad Integral' },
-    { icono: 'heart', texto: 'Firmes en la Fe' },
-    { icono: 'compass', texto: 'Propósito de Cristo' },
-  ],
-};
-
-const mision = {
-  texto:
-    'Guiar a las personas a una relación genuina con Dios, supliendo sus necesidades espirituales a través de la Palabra, la oración y la comunidad; acompañándolas en el proceso de crecimiento integral que transforme sus vidas, desarrollando carácter, propósito y servicio.',
-  pilares: [
-    { icono: 'users', texto: 'Guiar a otros' },
-    { icono: 'book', texto: 'Enseñar la Palabra' },
-    { icono: 'heart', texto: 'Acompañar el crecimiento' },
-    { icono: 'target', texto: 'Desarrollar carácter' },
-  ],
-};
-
-const tarjetas = [
-  { titulo: 'Visión', icono: 'target', borde: 'border-celeste', iconoColor: 'text-celeste', pilarTexto: 'text-celeste-texto', pilarIcono: 'text-azul', ...vision },
-  { titulo: 'Misión', icono: 'compass', borde: 'border-azul', iconoColor: 'text-azul', pilarTexto: 'text-azul', pilarIcono: 'text-celeste', ...mision },
+const bloques = [
+  {
+    titulo: 'Visión',
+    texto:
+      'Ser una Iglesia que funcione como un lugar de provisión y crecimiento. Donde cada persona encuentre en Dios todo lo necesario para su vida, y un espacio de crecimiento constante que forme creyentes maduros, firmes en su fe y comprometidos con el propósito de Cristo.',
+    pilares: ['Provisión y Crecimiento', 'Comunidad Integral', 'Firmes en la Fe', 'Propósito de Cristo'],
+  },
+  {
+    titulo: 'Misión',
+    texto:
+      'Guiar a las personas a una relación genuina con Dios, supliendo sus necesidades espirituales a través de la Palabra, la oración y la comunidad; acompañándolas en el proceso de crecimiento integral que transforme sus vidas, desarrollando carácter, propósito y servicio.',
+    pilares: ['Guiar a otros', 'Enseñar la Palabra', 'Acompañar el crecimiento', 'Desarrollar carácter'],
+  },
 ];
 ---
-<section id="identidad" class="overflow-hidden bg-white py-20 md:py-24" aria-labelledby="titulo-identidad">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="mb-16 space-y-4 text-center">
-      <h2 id="titulo-identidad" class="text-3xl font-extrabold uppercase tracking-wide text-azul md:text-4xl">Nuestra identidad</h2>
-      <div class="mx-auto h-1.5 w-24 rounded-full bg-celeste" aria-hidden="true"></div>
-    </div>
-
-    <div class="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-12">
-      {tarjetas.map((t) => (
-        <article class="relative rounded-3xl border-2 border-gris-claro p-8 transition-all hover:shadow-xl">
-          <h3 class:list={['absolute -top-6 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border-2 bg-white px-6 py-2', t.borde]}>
-            <Icono nombre={t.icono} class:list={['h-6 w-6', t.iconoColor]} />
-            <span class="text-sm font-bold uppercase tracking-widest text-azul">{t.titulo}</span>
-          </h3>
-          <div class="mt-4 space-y-6 text-center">
-            <blockquote class="text-lg leading-relaxed text-gray-700 italic md:text-xl">“{t.texto}”</blockquote>
-            <ul class="grid grid-cols-2 gap-4 border-t border-gray-100 pt-6">
-              {t.pilares.map((p) => (
-                <li class="flex flex-col items-center p-3 text-center">
-                  {p.icono === 'logo'
-                    ? <Image src={logoIcono} alt="" width={64} class="mb-2 h-8 w-8 object-contain opacity-80" />
-                    : <Icono nombre={p.icono} class:list={['mb-2 h-8 w-8 opacity-80', t.pilarIcono]} />}
-                  <span class:list={['text-xs font-bold uppercase', t.pilarTexto]}>{p.texto}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+<section id="identidad" aria-labelledby="titulo-identidad">
+  <div class="ancho">
+    <h2 id="titulo-identidad" class="titulo">Nuestra identidad</h2>
+    <div id="planta">
+      <div id="tallo" aria-hidden="true"></div>
+      {bloques.map((b) => (
+        <article>
+          <div><h3>{b.titulo}</h3><p>{b.texto}</p></div>
+          <ul>
+            {b.pilares.map((p, i) => <li><Hoja color={i % 2 ? 'var(--color-azul)' : undefined} />{p}</li>)}
+          </ul>
         </article>
       ))}
     </div>
   </div>
 </section>
+
+<style is:global>
+  #identidad { padding: 90px 0 70px; }
+  #planta { position: relative; margin-top: 36px; padding-left: 108px; }
+  #tallo { position: absolute; left: 33px; top: 0; bottom: 0; width: 8px; border-radius: 8px; background: var(--color-azul); transform-origin: top; }
+  #planta h3 { font: 400 clamp(28px, 4vw, 38px)/1.1 var(--font-titulo); margin-bottom: 10px; }
+  #planta p { font-size: 18px; max-width: 46em; }
+  #planta ul { margin: 26px 0 56px; }
+  #planta li { position: relative; font-size: clamp(21px, 3vw, 28px); font-weight: 800; line-height: 1.15; padding: 17px 0; }
+  #planta li svg { position: absolute; left: -71px; top: -22px; width: 32px; height: 66px; overflow: visible; transform-origin: 0 100%; transform: rotate(38deg); transition: transform .9s cubic-bezier(.3, 1.7, .5, 1); }
+  #planta li:nth-child(even) svg { left: -75px; transform: scaleX(-1) rotate(38deg) scale(.8); }
+  #planta li.brote svg { transform: rotate(38deg) scale(0); }
+  #planta li.brote:nth-child(even) svg { transform: scaleX(-1) rotate(38deg) scale(0); }
+  @media (min-width: 900px) {
+    #planta article { display: grid; grid-template-columns: 1fr 1.2fr; column-gap: 64px; }
+    #planta article > div { order: 2; }
+    #planta article ul { margin-top: 0; }
+  }
+</style>
+
+<script>
+  // La planta crece a medida que la persona baja por la página.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const planta = document.getElementById('planta')!;
+    const tallo = document.getElementById('tallo')!;
+    const hojas = planta.querySelectorAll('li');
+    const crecer = () => {
+      const linea = innerHeight * 0.72;
+      const r = planta.getBoundingClientRect();
+      tallo.style.transform = `scaleY(${Math.max(0, Math.min(1, (linea - r.top) / r.height))})`;
+      hojas.forEach((h) => h.classList.toggle('brote', h.getBoundingClientRect().top > linea - 20));
+    };
+    addEventListener('scroll', crecer, { passive: true });
+    addEventListener('resize', crecer);
+    crecer();
+  }
+</script>

@@ -1,0 +1,9 @@
+---
+// Símbolo del logo en vector, para poder mover la hoja y la ola por separado.
+interface Props { titulo?: string }
+const { titulo } = Astro.props;
+---
+<svg viewBox="0 0 750 610" role={titulo ? 'img' : undefined} aria-label={titulo} aria-hidden={titulo ? undefined : 'true'}>
+  <g class="logo-hoja"><path fill="var(--color-celeste)" d="M26 458C12 446 0 401 0 364C0 310 18 260 60 193C85 154 100 128 115 97C130 67 135 54 146 16C154-8 161-5 179 30C233 136 223 229 149 316C118 354 90 390 62 430C39 463 35 466 26 458Z" /></g>
+  <path fill="var(--color-azul)" d="M18 607C7 593 54 497 109 423C224 268 358 193 452 229C475 238 474 247 449 258C404 277 376 301 389 309C396 314 427 316 464 316C564 316 631 295 724 233C738 224 741 222 746 223C763 225 721 325 680 379C605 479 504 525 350 530C215 534 115 557 39 603C25 611 22 612 18 607Z" />
+</svg>

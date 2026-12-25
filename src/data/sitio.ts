@@ -43,15 +43,18 @@ export const privacidad = {
 
 // ------------------------------------------------------------
 //  HORARIOS
+//  Si cambias una hora, cambia los dos: `hora` (texto) e `inicios` (cuenta regresiva).
 //  porConfirmar: true  → muestra una etiqueta "Por confirmar".
 //  Antes de publicar, completa la hora y cambia porConfirmar a false.
 // ------------------------------------------------------------
 export type Horario = {
   dia: string;
-  hora: string;
+  hora: string;                     // texto que se muestra
+  inicios: string[];                // horas de inicio en formato 24 h, para la cuenta regresiva
+  iniciosUltimaSemana?: string[];   // horas adicionales el último de ese día en el mes
+  exceptoPrimeroDelMes?: boolean;   // true → no hay el primero de ese día en el mes
   titulo: string;
   descripcion: string;
-  icono: string;
   nota?: string;
   porConfirmar?: boolean;
   enlace?: { url: string; texto: string };
@@ -61,42 +64,48 @@ export const horariosSemanales: Horario[] = [
   {
     dia: 'Domingo',
     hora: '7:00 a. m. y 10:30 a. m.',
+    inicios: ['07:00', '10:30'],
+    iniciosUltimaSemana: ['17:00'],
     titulo: 'Reunión Dominical',
     descripcion: 'Ven y comparte con nosotros un tiempo especial en familia escuchando la Palabra de Dios.',
     nota: 'El último domingo del mes también a las 5:00 p. m.',
-    icono: 'users',
   },
   {
     dia: 'Martes',
     hora: '6:30 p. m.',
+    inicios: ['18:30'],
     titulo: 'Reunión de Adoración',
     descripcion: 'Un espacio dedicado a exaltar el nombre de Dios a través de la alabanza y la adoración.',
-    icono: 'heart',
   },
   {
     dia: 'Jueves',
     hora: '6:30 p. m.',
+    inicios: ['18:30'],
     titulo: 'Reunión de Oración',
     descripcion: 'Nos unimos en clamor y ruego. Creemos en el poder de la oración en comunidad.',
-    icono: 'book',
   },
   {
     dia: 'Sábado',
     hora: '9:30 a. m.',
+    inicios: ['09:30'],
+    exceptoPrimeroDelMes: true,
     titulo: 'Ayuno',
     descripcion: 'Una mañana para buscar el rostro de Dios en ayuno y oración.',
     nota: 'Excepto el primer sábado de cada mes.',
-    icono: 'sun',
   },
   {
     dia: 'Sábado',
     hora: '5:00 p. m.',
+    inicios: ['17:00'],
     titulo: 'Reunión de Jóvenes',
     descripcion: 'Un tiempo dinámico y lleno de energía para que los jóvenes conecten con su propósito.',
-    icono: 'flame',
     enlace: { url: 'https://firegeneration.wesleyansuba.org', texto: 'Visitar FireGeneration' },
   },
 ];
+
+// Fechas en las que NO habrá reuniones (año-mes-día). La cuenta regresiva las salta.
+// Ejemplo: ['2027-01-01', '2027-03-26']
+export const diasSinReunion: string[] = [];
 
 // Reuniones adicionales (vigilia, parejas, etc.). Déjalo vacío para ocultar la sección.
 export const horariosEspeciales: Horario[] = [];

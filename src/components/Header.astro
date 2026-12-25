@@ -1,8 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Icono from './Icono.astro';
-import logoCompleto from '../assets/logo-completo.png';
+import LogoMarca from './LogoMarca.astro';
 import { iglesia } from '../data/sitio';
 
 interface Props {
@@ -23,47 +22,41 @@ const enlaces = [
   { nombre: 'Contacto', href: `${prefijo}#contacto` },
 ];
 ---
-<header class="fixed inset-x-0 top-0 z-50 border-b border-gris-claro bg-white/95 shadow-sm backdrop-blur-md">
-  <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Principal">
-    <div class="flex h-20 items-center justify-between md:h-24 lg:h-28">
-      <a href={inicio ? '#inicio' : '/'} class="flex items-center" aria-label={`${iglesia.nombre}, ir al inicio`}>
-        <Image
-          src={logoCompleto}
-          alt=""
-          width={560}
-          class="h-14 w-auto object-contain sm:h-16 md:h-20"
-          loading="eager"
-          fetchpriority="high"
-        />
+<header class="fixed inset-x-0 top-0 z-50 bg-white">
+  <nav class="mx-auto max-w-[1160px] px-5" aria-label="Principal">
+    <div class="flex h-[72px] items-center justify-between">
+      <a href={inicio ? '#inicio' : '/'} class="flex items-center gap-2.5 text-azul" aria-label={`${iglesia.nombre}, ir al inicio`}>
+        <span class="block w-11 shrink-0"><LogoMarca /></span>
+        <span class="leading-tight font-extrabold min-[360px]:whitespace-nowrap">Iglesia<br />Wesleyana Suba</span>
       </a>
 
-      <div class="hidden items-center gap-8 lg:flex">
+      <div class="hidden items-center gap-6 lg:flex">
         {enlaces.map((e) => (
-          <a href={e.href} class="text-sm font-semibold uppercase tracking-wider text-azul transition-opacity hover:opacity-70">
+          <a href={e.href} class="py-2.5 font-bold text-azul transition-colors hover:text-celeste-texto">
             {e.nombre}
           </a>
         ))}
         <button
           type="button"
           data-abrir="modal-donaciones"
-          class="flex items-center gap-2 rounded-full bg-celeste-fuerte px-5 py-2 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-celeste-texto"
+          class="btn btn-azul !min-h-11 gap-2 !px-5"
         >
-          <Icono nombre="gift" class="h-4 w-4" />DONAR
+          <Icono nombre="gift" class="h-4 w-4" />Donar
         </button>
       </div>
 
-      <div class="flex items-center gap-3 lg:hidden">
+      <div class="flex items-center gap-2 lg:hidden">
         <button
           type="button"
           data-abrir="modal-donaciones"
-          class="flex items-center gap-2 rounded-full bg-celeste-fuerte px-4 py-2 text-sm font-bold text-white shadow-md transition-all active:scale-95"
+          class="btn btn-azul !min-h-11 !px-4"
         >
-          <Icono nombre="gift" class="h-4 w-4" />DONAR
+          Donar
         </button>
         <button
           type="button"
           id="boton-menu"
-          class="p-2 text-azul"
+          class="-mr-2 p-2 text-azul"
           aria-expanded="false"
           aria-controls="menu-movil"
           aria-label="Abrir menú"
@@ -76,11 +69,11 @@ const enlaces = [
   </nav>
 
   <div id="menu-movil" class="hidden border-t border-gris-claro bg-white shadow-lg lg:hidden">
-    <div class="space-y-3 px-4 pt-4 pb-6">
+    <div class="space-y-2 px-5 pt-4 pb-6">
       {enlaces.map((e) => (
         <a
           href={e.href}
-          class="block rounded-xl bg-gray-50 px-4 py-4 text-lg font-bold uppercase tracking-wider text-azul active:bg-gray-100"
+          class="block rounded-xl bg-cielo px-4 py-3.5 text-lg font-bold text-azul"
         >
           {e.nombre}
         </a>
