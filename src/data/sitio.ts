@@ -105,7 +105,25 @@ export const horariosSemanales: Horario[] = [
 
 // Fechas en las que NO habrá reuniones (año-mes-día). La cuenta regresiva las salta.
 // Ejemplo: ['2027-01-01', '2027-03-26']
-export const diasSinReunion: string[] = [];
+export const diasSinReunion: string[] = ['2026-12-26', '2026-12-29'];
+
+// Fechas con un horario distinto al habitual. Lo que pongas aquí reemplaza las reuniones de ese día.
+export const fechasEspeciales: Record<string, { titulo: string; inicios: string[] }[]> = {
+  '2026-12-27': [{ titulo: 'Reunión Dominical', inicios: ['07:00', '10:30'] }],
+  '2026-12-31': [{ titulo: 'Servicio de cierre de año', inicios: ['18:00'] }],
+};
+
+// Aviso sobre los horarios. Se oculta solo después de la fecha `hasta`. Usa null para no mostrar ninguno.
+export const avisoHorarios: { titulo: string; hasta: string; lineas: { cuando: string; que: string }[] } | null = {
+  titulo: 'Horario de cierre de año',
+  hasta: '2026-12-31',
+  lineas: [
+    { cuando: 'Sábado 26 de diciembre', que: 'No hay reuniones' },
+    { cuando: 'Domingo 27 de diciembre', que: '7:00 a. m. y 10:30 a. m. No hay reunión en la tarde' },
+    { cuando: 'Martes 29 de diciembre', que: 'No hay reunión' },
+    { cuando: 'Jueves 31 de diciembre', que: 'Servicio de cierre de año, 6:00 p. m.' },
+  ],
+};
 
 // Reuniones adicionales (vigilia, parejas, etc.). Déjalo vacío para ocultar la sección.
 export const horariosEspeciales: Horario[] = [];

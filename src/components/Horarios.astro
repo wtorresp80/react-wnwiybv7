@@ -1,5 +1,5 @@
 ---
-import { horariosSemanales, horariosEspeciales, diasSinReunion, type Horario } from '../data/sitio';
+import { horariosSemanales, horariosEspeciales, diasSinReunion, fechasEspeciales, avisoHorarios, type Horario } from '../data/sitio';
 
 const nombres = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 const orden = [1, 2, 3, 4, 5, 6, 0];
@@ -14,6 +14,7 @@ const datos = {
     ultimo: h.iniciosUltimaSemana ?? [], omitePrimero: h.exceptoPrimeroDelMes ?? false,
   })),
   sinReunion: diasSinReunion,
+  especiales: fechasEspeciales,
 };
 const hora = (h: Horario) => (h.porConfirmar ? 'Por confirmar' : h.hora);
 ---
@@ -23,6 +24,12 @@ const hora = (h: Horario) => (h.porConfirmar ? 'Por confirmar' : h.hora);
       <p>Próxima reunión<strong id="proxima-titulo"></strong><span id="proxima-cuando"></span></p>
       <div class="cuenta" id="cuenta" role="timer" aria-label="Tiempo que falta"></div>
     </div>
+    {avisoHorarios && (
+      <div class="aviso-horarios" id="aviso-horarios" data-hasta={avisoHorarios.hasta}>
+        <h3>{avisoHorarios.titulo}</h3>
+        <dl>{avisoHorarios.lineas.map((l) => <div><dt>{l.cuando}</dt><dd>{l.que}</dd></div>)}</dl>
+      </div>
+    )}
     <h2 id="titulo-horarios" class="titulo">¿Qué día nos visitas?</h2>
     <div class="dias" id="dias" hidden>
       {orden.map((d) => (
@@ -74,9 +81,13 @@ const hora = (h: Horario) => (h.porConfirmar ? 'Por confirmar' : h.hora);
   #horarios [hidden] { display: none; }
   .proxima { display: flex; flex-wrap: wrap; gap: 18px 48px; align-items: end; justify-content: space-between; margin-bottom: 64px; font-size: 18px; }
   .proxima strong { display: block; font: 400 clamp(30px, 5vw, 44px)/1.1 var(--font-titulo); margin-top: 4px; }
-  .cuenta { display: flex; max-width: 100%; gap: 10px; font-variant-numeric: tabular-nums; }
+  .cuenta { display: flex; width: min(100%, 340px); gap: 10px; font-variant-numeric: tabular-nums; }
   .cuenta div { background: #fff; color: var(--color-azul); border-radius: 18px 18px 18px 4px; flex: 1 1 74px; min-width: 0; padding: 10px 6px; text-align: center; font-size: 14px; font-weight: 700; }
   .cuenta b { display: block; font-size: 34px; line-height: 1; font-weight: 800; }
+  .aviso-horarios { background: var(--color-cielo); color: var(--color-azul); border-radius: 28px 28px 28px 6px; padding: clamp(22px, 4vw, 36px); margin-bottom: 64px; }
+  .aviso-horarios h3 { font: 400 28px/1.1 var(--font-titulo); margin-bottom: 16px; }
+  .aviso-horarios dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px 32px; }
+  .aviso-horarios dt { font-weight: 800; }
   #horarios .titulo { margin-bottom: 22px; }
   #horarios .especiales { margin-top: 56px; font-size: 30px; }
   .dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
@@ -105,7 +116,9 @@ const hora = (h: Horario) => (h.porConfirmar ? 'Por confirmar' : h.hora);
   const DIA = 864e5;
   const nombres = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
   const caja = document.getElementById('proxima')!;
-  const { reuniones, sinReunion } = JSON.parse(caja.dataset.horarios!) as { reuniones: Reunion[]; sinReunion: string[] };
+  const { reuniones, sinReunion, especiales } = JSON.parse(caja.dataset.horarios!) as {
+    reuniones: Reunion[]; sinReunion: string[]; especiales: Record<string, { titulo: string; inicios: string[] }[]>;
+  };
   const poner = (id: string, texto: string) => { document.getElementById(id)!.textContent = texto; };
 
   // Hora de Bogotá (UTC-5 todo el año), sin importar dónde esté el visitante. Se lee con getters UTC.
@@ -118,10 +131,12 @@ const hora = (h: Horario) => (h.porConfirmar ? 'Por confirmar' : h.hora);
     const hoy = Math.floor(n / DIA) * DIA;
     for (let i = 0; i < 60; i++) {
       const f = new Date(hoy + i * DIA);
-      if (sinReunion.includes(f.toISOString().slice(0, 10))) continue;
+      const fecha = f.toISOString().slice(0, 10);
+      if (sinReunion.includes(fecha)) continue;
       const esUltimo = new Date(+f + 7 * DIA).getUTCMonth() !== f.getUTCMonth();
-      const lista = reuniones
-        .filter((r) => r.d === f.getUTCDay() && !(r.omitePrimero && f.getUTCDate() <= 7))
+      const delDia: Reunion[] = especiales[fecha]?.map((e) => ({ ...e, d: f.getUTCDay(), ultimo: [], omitePrimero: false }))
+        ?? reuniones.filter((r) => r.d === f.getUTCDay() && !(r.omitePrimero && f.getUTCDate() <= 7));
+      const lista = delDia
         .flatMap((r) => [...r.inicios, ...(esUltimo ? r.ultimo : [])].map((h) => ({ r, m: minutos(h), t: +f + minutos(h) * 6e4, f, i })))
         .filter((o) => o.t > n)
         .sort((a, b) => a.t - b.t);
@@ -130,7 +145,10 @@ const hora = (h: Horario) => (h.porConfirmar ? 'Por confirmar' : h.hora);
     return null;
   }
 
+  const aviso = document.getElementById('aviso-horarios');
+
   function reloj() {
+    if (aviso) aviso.hidden = new Date(ahora()).toISOString().slice(0, 10) > aviso.dataset.hasta!;
     const p = proxima();
     caja.hidden = !p;
     if (!p) return;
