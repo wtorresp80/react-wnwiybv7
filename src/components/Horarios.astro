@@ -1,5 +1,6 @@
 ---
-import { horariosSemanales, horariosEspeciales, diasSinReunion, fechasEspeciales, avisoHorarios, type Horario } from '../data/sitio';
+import Icono from './Icono.astro';
+import { iglesia, horariosSemanales, horariosEspeciales, diasSinReunion, fechasEspeciales, avisoHorarios, type Horario } from '../data/sitio';
 
 const nombres = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 const orden = [1, 2, 3, 4, 5, 6, 0];
@@ -9,14 +10,14 @@ const siguiente = (d: number) => {
 };
 // Solo lo que necesita la cuenta regresiva
 const datos = {
-  reuniones: horariosSemanales.filter((h) => !h.porConfirmar).map((h) => ({
+  reuniones: horariosSemanales.filter((h) => !h.porConfirmar && !h.receso).map((h) => ({
     d: nombres.indexOf(h.dia), titulo: h.titulo, inicios: h.inicios,
     ultimo: h.iniciosUltimaSemana ?? [], omitePrimero: h.exceptoPrimeroDelMes ?? false,
   })),
   sinReunion: diasSinReunion,
   especiales: fechasEspeciales,
 };
-const hora = (h: Horario) => (h.porConfirmar ? 'Por confirmar' : h.hora);
+const hora = (h: Horario) => (h.receso ? 'En receso' : h.porConfirmar ? 'Por confirmar' : h.hora);
 ---
 <section id="horarios" aria-labelledby="titulo-horarios">
   <div class="ancho">
@@ -25,9 +26,9 @@ const hora = (h: Horario) => (h.porConfirmar ? 'Por confirmar' : h.hora);
       <div class="cuenta" id="cuenta" role="timer" aria-label="Tiempo que falta"></div>
     </div>
     {avisoHorarios && (
-      <div class="aviso-horarios" id="aviso-horarios" data-hasta={avisoHorarios.hasta}>
+      <div class="aviso-horarios" id="aviso-horarios">
         <h3>{avisoHorarios.titulo}</h3>
-        <dl>{avisoHorarios.lineas.map((l) => <div><dt>{l.cuando}</dt><dd>{l.que}</dd></div>)}</dl>
+        <dl>{avisoHorarios.lineas.map((l) => <div data-hasta={l.hasta}><dt>{l.cuando}</dt><dd>{l.que}</dd></div>)}</dl>
       </div>
     )}
     <h2 id="titulo-horarios" class="titulo">¿Qué día nos visitas?</h2>
@@ -49,6 +50,7 @@ const hora = (h: Horario) => (h.porConfirmar ? 'Por confirmar' : h.hora);
                 <p class="hora"><span class="nombre-dia">{h.dia}, </span>{hora(h)}</p>
                 <p>{h.descripcion}</p>
                 {h.nota && <p class="nota">{h.nota}</p>}
+                {h.receso && <p class="nota">{h.receso}</p>}
                 {h.enlace && <p class="nota"><a href={h.enlace.url} target="_blank" rel="noopener noreferrer">{h.enlace.texto}</a></p>}
               </article>
             ))}
@@ -62,6 +64,10 @@ const hora = (h: Horario) => (h.porConfirmar ? 'Por confirmar' : h.hora);
           </div>
         );
       })}
+    </div>
+    <div class="jovenes">
+      <p><strong>¿Eres joven?</strong>Conoce {iglesia.jovenes.nombre}, nuestro ministerio de jóvenes.</p>
+      <a class="btn gap-2" href={iglesia.jovenes.url} target="_blank" rel="noopener noreferrer"><Icono nombre="flame" class="h-5 w-5" />Visitar {iglesia.jovenes.nombre}</a>
     </div>
     {horariosEspeciales.length > 0 && (
       <>
@@ -107,6 +113,8 @@ const hora = (h: Horario) => (h.porConfirmar ? 'Por confirmar' : h.hora);
   .panel a { text-decoration: underline; text-underline-offset: 4px; }
   .panel.con-js article { animation: sube .5s cubic-bezier(.2, 1.3, .5, 1) both; }
   .panel.con-js article + article { animation-delay: .09s; }
+  .jovenes { display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: center; justify-content: space-between; margin-top: 44px; font-size: 18px; }
+  .jovenes strong { display: block; font: 400 30px/1.15 var(--font-titulo); margin-bottom: 4px; }
   @keyframes sube { from { transform: translateY(28px); opacity: 0; } }
   @media (min-width: 760px) { .dias .largo { display: inline; } .dias .corto { display: none; } }
 </style>
@@ -148,7 +156,12 @@ const hora = (h: Horario) => (h.porConfirmar ? 'Por confirmar' : h.hora);
   const aviso = document.getElementById('aviso-horarios');
 
   function reloj() {
-    if (aviso) aviso.hidden = new Date(ahora()).toISOString().slice(0, 10) > aviso.dataset.hasta!;
+    if (aviso) {
+      const hoy = new Date(ahora()).toISOString().slice(0, 10);
+      const lineas = [...aviso.querySelectorAll<HTMLElement>('[data-hasta]')];
+      lineas.forEach((l) => { l.hidden = hoy > l.dataset.hasta!; });
+      aviso.hidden = lineas.every((l) => l.hidden);
+    }
     const p = proxima();
     caja.hidden = !p;
     if (!p) return;

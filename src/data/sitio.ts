@@ -15,6 +15,9 @@ export const iglesia = {
   whatsapp: '573044097579',
   telefonoVisible: '+57 304 409 7579',
 
+  // Página del ministerio de jóvenes (menú, horarios y pie de página)
+  jovenes: { nombre: 'FireGeneration', url: 'https://firegeneration.wesleyansuba.org' },
+
   direccion: {
     calle: 'Cra. 99a #135-06',
     barrio: 'Suba',
@@ -57,6 +60,7 @@ export type Horario = {
   descripcion: string;
   nota?: string;
   porConfirmar?: boolean;
+  receso?: string;                  // reunión en pausa: muestra este texto y no entra en la cuenta regresiva
   enlace?: { url: string; texto: string };
 };
 
@@ -99,13 +103,18 @@ export const horariosSemanales: Horario[] = [
     inicios: ['17:00'],
     titulo: 'Reunión de Jóvenes',
     descripcion: 'Un tiempo dinámico y lleno de energía para que los jóvenes conecten con su propósito.',
+    // Al confirmar el regreso, borra la línea `receso`.
+    receso: 'Regresamos el sábado 6 de febrero, fecha por confirmar.',
     enlace: { url: 'https://firegeneration.wesleyansuba.org', texto: 'Visitar FireGeneration' },
   },
 ];
 
 // Fechas en las que NO habrá reuniones (año-mes-día). La cuenta regresiva las salta.
 // Ejemplo: ['2027-01-01', '2027-03-26']
-export const diasSinReunion: string[] = ['2026-12-26', '2026-12-29'];
+export const diasSinReunion: string[] = [
+  '2026-12-26', '2026-12-29',
+  '2027-01-02', '2027-01-05', '2027-01-07', '2027-01-09',
+];
 
 // Fechas con un horario distinto al habitual. Lo que pongas aquí reemplaza las reuniones de ese día.
 export const fechasEspeciales: Record<string, { titulo: string; inicios: string[] }[]> = {
@@ -113,15 +122,19 @@ export const fechasEspeciales: Record<string, { titulo: string; inicios: string[
   '2026-12-31': [{ titulo: 'Servicio de cierre de año', inicios: ['18:00'] }],
 };
 
-// Aviso sobre los horarios. Se oculta solo después de la fecha `hasta`. Usa null para no mostrar ninguno.
-export const avisoHorarios: { titulo: string; hasta: string; lineas: { cuando: string; que: string }[] } | null = {
-  titulo: 'Horario de cierre de año',
-  hasta: '2026-12-31',
+// Aviso sobre los horarios. Cada línea se oculta sola después de su fecha `hasta`, y el aviso
+// completo cuando ya no quedan líneas. Usa null para no mostrar ninguno.
+export const avisoHorarios: { titulo: string; lineas: { hasta: string; cuando: string; que: string }[] } | null = {
+  titulo: 'Horario de fin y comienzo de año',
   lineas: [
-    { cuando: 'Sábado 26 de diciembre', que: 'No hay reuniones' },
-    { cuando: 'Domingo 27 de diciembre', que: '7:00 a. m. y 10:30 a. m. No hay reunión en la tarde' },
-    { cuando: 'Martes 29 de diciembre', que: 'No hay reunión' },
-    { cuando: 'Jueves 31 de diciembre', que: 'Servicio de cierre de año, 6:00 p. m.' },
+    { hasta: '2026-12-26', cuando: 'Sábado 26 de diciembre', que: 'No hay reuniones' },
+    { hasta: '2026-12-27', cuando: 'Domingo 27 de diciembre', que: '7:00 a. m. y 10:30 a. m. No hay reunión en la tarde' },
+    { hasta: '2026-12-29', cuando: 'Martes 29 de diciembre', que: 'No hay reunión' },
+    { hasta: '2026-12-31', cuando: 'Jueves 31 de diciembre', que: 'Servicio de cierre de año, 6:00 p. m.' },
+    { hasta: '2027-01-02', cuando: 'Sábado 2 de enero', que: 'No hay reuniones' },
+    { hasta: '2027-01-03', cuando: 'Domingo 3 de enero', que: '7:00 a. m. y 10:30 a. m.' },
+    { hasta: '2027-01-09', cuando: 'Del lunes 4 al sábado 9 de enero', que: 'No hay reuniones' },
+    { hasta: '2027-01-10', cuando: 'Domingo 10 de enero', que: '7:00 a. m. y 10:30 a. m.' },
   ],
 };
 

@@ -19,6 +19,7 @@ const { direccion: d } = iglesia;
           <li><a href={`https://wa.me/${iglesia.whatsapp}`} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" class="h-6 w-6" />WhatsApp {iglesia.telefonoVisible}</a></li>
         )}
         <li><a href={`mailto:${iglesia.correo}`}><Icono nombre="mail" class="h-6 w-6" />{iglesia.correo}</a></li>
+        <li><a href={iglesia.jovenes.url} target="_blank" rel="noopener noreferrer"><Icono nombre="flame" class="h-6 w-6" />{iglesia.jovenes.nombre}, jóvenes</a></li>
         {iglesia.redes.map((r) => (
           <li><a href={r.url} target="_blank" rel="noopener noreferrer"><Icono nombre={r.icono} class="h-6 w-6" />{r.nombre}</a></li>
         ))}

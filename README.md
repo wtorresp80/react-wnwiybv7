@@ -12,6 +12,7 @@ Genera páginas HTML estáticas: cargan rápido y Google, WhatsApp y Facebook pu
 | Fechas con horario distinto             | `src/data/sitio.ts` → `fechasEspeciales`  |
 | Aviso de cambios en los horarios        | `src/data/sitio.ts` → `avisoHorarios`     |
 | Activar el botón de WhatsApp            | `src/data/sitio.ts` → `whatsapp: '57…'`   |
+| Reunión en pausa                        | `src/data/sitio.ts` → `receso` en la reunión |
 | Datos de la cuenta para donaciones      | `src/data/sitio.ts` → `donaciones`        |
 | Visión y misión                         | `src/components/Identidad.astro`          |
 | Texto de "¿Quiénes somos?"              | `src/components/Nosotros.astro`           |
