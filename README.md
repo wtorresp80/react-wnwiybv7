@@ -9,6 +9,8 @@ Genera páginas HTML estáticas: cargan rápido y Google, WhatsApp y Facebook pu
 | --------------------------------------- | ----------------------------------------- |
 | Horarios, dirección, correo, redes      | `src/data/sitio.ts`                       |
 | Fechas sin reunión (cuenta regresiva)   | `src/data/sitio.ts` → `diasSinReunion`    |
+| Fechas con horario distinto             | `src/data/sitio.ts` → `fechasEspeciales`  |
+| Aviso de cambios en los horarios        | `src/data/sitio.ts` → `avisoHorarios`     |
 | Activar el botón de WhatsApp            | `src/data/sitio.ts` → `whatsapp: '57…'`   |
 | Datos de la cuenta para donaciones      | `src/data/sitio.ts` → `donaciones`        |
 | Visión y misión                         | `src/components/Identidad.astro`          |
