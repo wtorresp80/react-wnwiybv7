@@ -1,48 +1,134 @@
 ---
-import { Image } from 'astro:assets';
-import Icono from './Icono.astro';
-import logoIcono from '../assets/logo-icono.png';
+import LogoMarca from './LogoMarca.astro';
 import { fotos } from '../data/sitio';
 ---
-<section id="inicio" class="relative flex min-h-[88vh] items-center pt-28 pb-20 md:pt-36 md:pb-28 lg:pt-40">
-  <div class="absolute inset-0 z-0" aria-hidden="true">
-    {fotos.heroFondo && <img src={fotos.heroFondo} alt="" class="h-full w-full object-cover opacity-15" fetchpriority="low" />}
-    <div class="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-transparent"></div>
-  </div>
-
-  <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center px-4 sm:px-6 lg:flex-row lg:px-8">
-    <div class="mt-6 space-y-6 text-center md:space-y-8 lg:mt-0 lg:w-3/5 lg:text-left">
-      <p class="mb-2 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50/50 px-5 py-2.5 text-sm font-semibold text-azul md:text-base">
-        <Icono nombre="heart" class="h-5 w-5 text-celeste" />Bienvenido a casa
-      </p>
-      <h1 class="text-4xl leading-[1.1] font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
-        <span class="block text-azul">Tu Lugar de</span>
-        <span class="mt-2 block text-celeste-fuerte">Provisión</span>
-        <span class="mt-2 block text-azul">y Crecimiento</span>
+<section id="inicio">
+  {fotos.heroFondo && <img src={fotos.heroFondo} alt="" class="foto" fetchpriority="low" />}
+  <div class="ancho">
+    <div>
+      <h1 aria-label="Tu Lugar de Provisión y Crecimiento">
+        Tu Lugar de<span aria-hidden="true">{[...'Provisión'].map((c, i) => <i style={`--i:${i}`}>{c}</i>)}</span>y Crecimiento
       </h1>
-      <p class="mx-auto mt-6 max-w-2xl px-2 text-lg leading-relaxed text-gray-600 sm:px-0 sm:text-xl md:text-2xl lg:mx-0">
-        Somos una comunidad de fe ubicada en Suba, apasionada por la presencia de Dios y dedicada a crecer juntos en amor, gracia y conocimiento.
-      </p>
-      <div class="mt-10 flex flex-col justify-center gap-4 px-4 sm:flex-row sm:px-0 lg:justify-start">
-        <a
-          href="#horarios"
-          class="flex w-full items-center justify-center gap-2 rounded-full bg-celeste-fuerte px-8 py-4 text-base font-bold text-white shadow-lg transition-all hover:-translate-y-1 hover:bg-celeste-texto hover:shadow-xl sm:w-auto md:text-lg"
-        >
-          <Icono nombre="clock" class="h-5 w-5" />Nuestros horarios
-        </a>
-        <a
-          href="#contacto"
-          class="flex w-full items-center justify-center gap-2 rounded-full border-2 border-azul px-8 py-4 text-base font-bold text-azul transition-all hover:bg-gray-50 sm:w-auto md:text-lg"
-        >
-          <Icono nombre="pin" class="h-5 w-5" />Cómo llegar
-        </a>
+      <p>Somos una comunidad de fe ubicada en Suba, apasionada por la presencia de Dios y dedicada a crecer juntos en amor, gracia y conocimiento.</p>
+      <div class="botones">
+        <a class="btn btn-azul" href="#horarios">Nuestros horarios</a>
+        <a class="btn" href="#contacto">Cómo llegar</a>
       </div>
     </div>
-
-    <div class="mt-12 flex w-full justify-center lg:mt-0 lg:w-2/5 lg:justify-end">
-      <div class="flex h-56 w-56 items-center justify-center rounded-full border-8 border-gris-claro bg-white p-10 shadow-2xl sm:h-64 sm:w-64 sm:p-12 lg:h-80 lg:w-80">
-        <Image src={logoIcono} alt="" width={320} class="h-full w-full object-contain" loading="eager" />
-      </div>
-    </div>
+    <div id="flota"><LogoMarca titulo="Logo de la Iglesia Wesleyana Suba" /></div>
   </div>
+  <canvas id="agua" aria-hidden="true"></canvas>
+  <button id="pausa" type="button" hidden>Pausar movimiento</button>
 </section>
+
+<style is:global>
+  #inicio { position: relative; background: linear-gradient(#fff, var(--color-cielo)); overflow: hidden; min-height: min(930px, 100svh); padding-top: 72px; touch-action: pan-y; }
+  #inicio .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .15; }
+  #inicio .ancho { position: relative; z-index: 2; display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; padding-block: clamp(28px, 6vw, 76px) 250px; }
+  #inicio h1 { font-size: clamp(30px, 5vw, 54px); line-height: 1; font-weight: 800; }
+  #inicio h1 span { display: block; font: 400 clamp(58px, 8.6vw, 108px)/.98 var(--font-titulo); white-space: nowrap; margin: .02em 0 .08em -.03em; }
+  #inicio h1 i { display: inline-block; font-style: normal; animation: salta .8s cubic-bezier(.3, 1.7, .5, 1) both; animation-delay: calc(var(--i) * 55ms + .15s); }
+  @keyframes salta { from { transform: translateY(70%) rotate(-9deg); opacity: 0; } }
+  #inicio p { font-size: 19px; line-height: 1.55; max-width: 34em; margin: 18px 0 24px; }
+  #inicio .botones { display: flex; flex-wrap: wrap; gap: 12px; }
+  #flota { align-self: end; justify-self: center; width: min(100%, 430px); margin-bottom: -70px; will-change: transform; }
+  #flota svg { display: block; width: 100%; overflow: visible; }
+  #flota .logo-hoja { transform-origin: 35px 460px; animation: mece 4.5s ease-in-out infinite alternate; }
+  @keyframes mece { from { transform: rotate(-5deg); } to { transform: rotate(9deg); } }
+  #agua { position: absolute; inset: auto 0 0; width: 100%; height: 330px; z-index: 1; }
+  /* A la izquierda, para no quedar debajo del botón de WhatsApp */
+  #pausa { position: absolute; z-index: 3; left: 20px; bottom: 20px; min-height: 44px; padding: 0 16px; border-radius: 99px; background: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
+  #inicio.quieto * { animation-play-state: paused; }
+  @media (max-width: 760px) {
+    #inicio .ancho { grid-template-columns: minmax(0, 1fr); padding-bottom: 190px; }
+    #flota { width: 210px; margin: 6px 0 -50px; }
+    #agua { height: 250px; }
+    #inicio p { font-size: 17px; margin: 12px 0 18px; }
+    #inicio .btn { flex: 1; padding: 0 14px; white-space: nowrap; }
+  }
+</style>
+
+<script>
+  // Agua: ondas suaves más una superficie que responde al dedo o al mouse.
+  const inicio = document.getElementById('inicio')!;
+  const cv = document.getElementById('agua') as HTMLCanvasElement;
+  const flota = document.getElementById('flota')!;
+  const pausa = document.getElementById('pausa') as HTMLButtonElement;
+  const g = cv.getContext('2d')!;
+  const N = 140;
+  const alturas = new Float32Array(N);
+  const vel = new Float32Array(N);
+  let ancho = 1, alto = 1, tiempo = 0, visible = true, id = 0, antes = 0;
+  let activo = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const onda = (x: number, k: number) => {
+    const largo = Math.min(1, ancho / 900) * 0.5 + 0.5;
+    return Math.sin(x / (150 + k * 45) / largo + tiempo * (1.1 - k * 0.22) + k * 2) * (15 - k * 2)
+      + Math.sin(x / (67 + k * 20) / largo - tiempo * 0.8 + k) * 5;
+  };
+  const toque = (x: number) => {
+    const f = Math.max(0, Math.min(N - 1.001, (x / ancho) * (N - 1)));
+    const i = f | 0;
+    return alturas[i] + (alturas[i + 1] - alturas[i]) * (f - i);
+  };
+  const capas: [string, number, number][] = [['#a9d8f0', 0.24, 2], ['#3ba4d8', 0.4, 1], ['#13436b', 0.62, 0]];
+  const pintar = () => {
+    g.clearRect(0, 0, ancho, alto);
+    for (const [color, y, k] of capas) {
+      g.fillStyle = color;
+      g.beginPath();
+      g.moveTo(0, alto);
+      for (let x = 0; x <= ancho + 6; x += 6) g.lineTo(x, alto * y + onda(x, k) + toque(x) * (1 - k * 0.3));
+      g.lineTo(ancho + 6, alto);
+      g.fill();
+    }
+    // El logo sube, baja y se inclina con el agua
+    const m = flota.offsetLeft + flota.offsetWidth / 2;
+    const giro = (onda(m + 70, 1) - onda(m - 70, 1) + toque(m + 70) - toque(m - 70)) / 200;
+    flota.style.transform = `translateY(${onda(m, 1) + toque(m) * 0.7}px) rotate(${Math.max(-0.22, Math.min(0.22, giro))}rad)`;
+  };
+  const seguir = () => { if (activo && visible && !id) id = requestAnimationFrame(cuadro); };
+  function cuadro(t: number) {
+    id = 0;
+    tiempo += Math.min(0.04, (t - antes) / 1000);
+    antes = t;
+    for (let s = 0; s < 2; s++) {
+      for (let i = 0; i < N; i++) {
+        const izq = alturas[i ? i - 1 : 0], der = alturas[i < N - 1 ? i + 1 : i];
+        vel[i] = (vel[i] + (izq + der - 2 * alturas[i]) * 0.22 - alturas[i] * 0.004) * 0.985;
+      }
+      for (let i = 0; i < N; i++) alturas[i] += vel[i];
+    }
+    pintar();
+    seguir();
+  }
+  const empujar = (x: number, fuerza: number) => {
+    if (!activo) return;
+    const c = (x / ancho) * (N - 1);
+    for (let i = 0; i < N; i++) vel[i] += fuerza * Math.exp(-((i - c) ** 2) / 14);
+  };
+  inicio.addEventListener('pointerdown', (e) => {
+    if (!(e.target as Element).closest('a, button')) empujar(e.clientX, 9);
+  });
+  inicio.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'mouse') empujar(e.clientX, Math.max(-1.6, Math.min(1.6, e.movementY * 0.12 + Math.abs(e.movementX) * 0.03)));
+  });
+  const actualizarBoton = () => {
+    pausa.textContent = activo ? 'Pausar movimiento' : 'Activar movimiento';
+    inicio.classList.toggle('quieto', !activo);
+  };
+  pausa.addEventListener('click', () => { activo = !activo; actualizarBoton(); seguir(); });
+  pausa.hidden = false;
+  actualizarBoton();
+  new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; seguir(); }).observe(inicio);
+  new ResizeObserver(() => {
+    const p = Math.min(devicePixelRatio || 1, 2);
+    ancho = cv.clientWidth;
+    alto = cv.clientHeight;
+    cv.width = ancho * p;
+    cv.height = alto * p;
+    g.setTransform(p, 0, 0, p, 0, 0);
+    pintar();
+  }).observe(inicio);
+  seguir();
+</script>

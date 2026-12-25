@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* Letras servidas desde nuestro propio sitio (ver política de privacidad) */
+@import "@fontsource/caprasimo/400.css";
+@import "@fontsource-variable/urbanist/wght.css";
 @plugin "@tailwindcss/typography";
 
 @theme {
@@ -8,7 +11,9 @@
   --color-celeste-texto: #1f7aab;    /* texto pequeño sobre fondo blanco */
   --color-azul: #13436b;
   --color-gris-claro: #f8fafc;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  --color-cielo: #e2f2fb;            /* fondos suaves */
+  --font-sans: "Urbanist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-titulo: "Caprasimo", Georgia, serif;
 }
 
 html {
@@ -21,7 +26,7 @@ html {
 }
 
 section[id], footer[id] {
-  scroll-margin-top: 7.5rem;
+  scroll-margin-top: 72px;
 }
 
 dialog::backdrop {
@@ -41,3 +46,15 @@ dialog[open] {
 body.sin-scroll {
   overflow: hidden;
 }
+
+/* Piezas comunes del diseño */
+.ancho { max-width: 1160px; margin-inline: auto; padding-inline: 20px; }
+.titulo { font: 400 clamp(34px, 6vw, 52px)/1.05 var(--font-titulo); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px;
+  border-radius: 99px; border: 2px solid var(--color-azul); background: #fff; color: var(--color-azul);
+  font-weight: 800; cursor: pointer; transition: transform .25s cubic-bezier(.3, 1.8, .5, 1);
+}
+.btn:hover { transform: translateY(-3px); }
+.btn-azul { background: var(--color-azul); color: #fff; }
+:focus-visible { outline: 3px solid var(--color-celeste); outline-offset: 3px; }

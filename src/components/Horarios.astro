@@ -1,29 +1,163 @@
 ---
-import TarjetaHorario from './TarjetaHorario.astro';
-import { horariosSemanales, horariosEspeciales } from '../data/sitio';
+import { horariosSemanales, horariosEspeciales, diasSinReunion, type Horario } from '../data/sitio';
+
+const nombres = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const orden = [1, 2, 3, 4, 5, 6, 0];
+const delDia = (d: number) => horariosSemanales.filter((h) => h.dia === nombres[d]);
+const siguiente = (d: number) => {
+  for (let i = 1; i < 8; i++) if (delDia((d + i) % 7).length) return delDia((d + i) % 7)[0];
+};
+// Solo lo que necesita la cuenta regresiva
+const datos = {
+  reuniones: horariosSemanales.filter((h) => !h.porConfirmar).map((h) => ({
+    d: nombres.indexOf(h.dia), titulo: h.titulo, inicios: h.inicios,
+    ultimo: h.iniciosUltimaSemana ?? [], omitePrimero: h.exceptoPrimeroDelMes ?? false,
+  })),
+  sinReunion: diasSinReunion,
+};
+const hora = (h: Horario) => (h.porConfirmar ? 'Por confirmar' : h.hora);
 ---
-<section id="horarios" class="bg-gris-claro py-20 md:py-24" aria-labelledby="titulo-horarios">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="mb-14 space-y-4 text-center">
-      <h2 id="titulo-horarios" class="text-3xl font-extrabold uppercase tracking-wide text-azul md:text-4xl">Nuestros horarios</h2>
-      <div class="mx-auto h-1.5 w-24 rounded-full bg-celeste" aria-hidden="true"></div>
-      <p class="mx-auto mt-4 max-w-2xl px-2 text-lg text-gray-600 md:text-xl">
-        Te esperamos en nuestras reuniones. Hay un lugar especial para ti y tu familia.
-      </p>
+<section id="horarios" aria-labelledby="titulo-horarios">
+  <div class="ancho">
+    <div class="proxima" id="proxima" data-horarios={JSON.stringify(datos)} hidden>
+      <p>Próxima reunión<strong id="proxima-titulo"></strong><span id="proxima-cuando"></span></p>
+      <div class="cuenta" id="cuenta" role="timer" aria-label="Tiempo que falta"></div>
     </div>
-
-    <h3 class="mb-6 text-center text-xl font-bold text-azul">Cada semana</h3>
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-      {horariosSemanales.map((h) => <TarjetaHorario horario={h} />)}
+    <h2 id="titulo-horarios" class="titulo">¿Qué día nos visitas?</h2>
+    <div class="dias" id="dias" hidden>
+      {orden.map((d) => (
+        <button type="button" data-dia={d} aria-label={nombres[d]} aria-pressed="false" class:list={{ si: delDia(d).length > 0 }}>
+          <span class="largo">{nombres[d]}</span><span class="corto">{nombres[d].slice(0, 3)}</span>
+        </button>
+      ))}
     </div>
-
+    <div class="panel" aria-live="polite">
+      {orden.map((d) => {
+        const s = siguiente(d);
+        return (
+          <div class:list={['dia', { vacio: !delDia(d).length }]} data-panel={d}>
+            {delDia(d).map((h) => (
+              <article>
+                <h3>{h.titulo}</h3>
+                <p class="hora"><span class="nombre-dia">{h.dia}, </span>{hora(h)}</p>
+                <p>{h.descripcion}</p>
+                {h.nota && <p class="nota">{h.nota}</p>}
+                {h.enlace && <p class="nota"><a href={h.enlace.url} target="_blank" rel="noopener noreferrer">{h.enlace.texto}</a></p>}
+              </article>
+            ))}
+            {!delDia(d).length && s && (
+              <article>
+                <h3>{nombres[d]} sin reunión</h3>
+                <p class="hora">Te esperamos el {s.dia.toLowerCase()}</p>
+                <p>{s.titulo}, {hora(s)}</p>
+              </article>
+            )}
+          </div>
+        );
+      })}
+    </div>
     {horariosEspeciales.length > 0 && (
       <>
-        <h3 class="mt-14 mb-6 text-center text-xl font-bold text-azul">Otras reuniones</h3>
-        <div class:list={["grid grid-cols-1 gap-6 sm:grid-cols-2", horariosEspeciales.length > 2 ? "lg:grid-cols-3" : "mx-auto max-w-3xl"]}>
-          {horariosEspeciales.map((h) => <TarjetaHorario horario={h} />)}
-        </div>
+        <h3 class="titulo especiales">Reuniones especiales</h3>
+        <div class="panel"><div class="dia">
+          {horariosEspeciales.map((h) => (
+            <article><h3>{h.titulo}</h3><p class="hora">{h.dia}, {hora(h)}</p><p>{h.descripcion}</p>{h.nota && <p class="nota">{h.nota}</p>}</article>
+          ))}
+        </div></div>
       </>
     )}
   </div>
 </section>
+
+<style is:global>
+  #horarios { background: var(--color-azul); color: #fff; padding: 40px 0 80px; }
+  #horarios [hidden] { display: none; }
+  .proxima { display: flex; flex-wrap: wrap; gap: 18px 48px; align-items: end; justify-content: space-between; margin-bottom: 64px; font-size: 18px; }
+  .proxima strong { display: block; font: 400 clamp(30px, 5vw, 44px)/1.1 var(--font-titulo); margin-top: 4px; }
+  .cuenta { display: flex; max-width: 100%; gap: 10px; font-variant-numeric: tabular-nums; }
+  .cuenta div { background: #fff; color: var(--color-azul); border-radius: 18px 18px 18px 4px; flex: 1 1 74px; min-width: 0; padding: 10px 6px; text-align: center; font-size: 14px; font-weight: 700; }
+  .cuenta b { display: block; font-size: 34px; line-height: 1; font-weight: 800; }
+  #horarios .titulo { margin-bottom: 22px; }
+  #horarios .especiales { margin-top: 56px; font-size: 30px; }
+  .dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .dias button { position: relative; height: 72px; background: #ffffff1c; border-radius: 16px; font-weight: 800; padding-bottom: 14px; cursor: pointer; transition: background .25s, transform .35s cubic-bezier(.3, 1.8, .5, 1); }
+  .dias .si::after { content: ''; position: absolute; left: 50%; bottom: 14px; width: 9px; height: 9px; margin-left: -4px; border-radius: 9px 9px 9px 1px; background: var(--color-celeste); }
+  .dias [aria-pressed='true'] { background: #fff; color: var(--color-azul); transform: translateY(-8px); }
+  .dias .largo { display: none; }
+  .panel { background: #fff; color: var(--color-azul); border-radius: 28px 28px 28px 6px; padding: clamp(22px, 4vw, 44px); margin-top: 6px; }
+  .panel.con-js { min-height: 250px; }
+  .panel .dia { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 30px 48px; }
+  .panel .dia + .dia { margin-top: 30px; }
+  .panel.con-js .dia { margin-top: 0; }
+  .panel.con-js .nombre-dia, .panel:not(.con-js) .vacio { display: none; }
+  .panel h3 { font: 400 28px/1.1 var(--font-titulo); }
+  .panel .hora { font-size: 22px; font-weight: 800; color: var(--color-celeste-texto); margin: 6px 0 8px; }
+  .panel .nota { font-weight: 700; margin-top: 8px; }
+  .panel a { text-decoration: underline; text-underline-offset: 4px; }
+  .panel.con-js article { animation: sube .5s cubic-bezier(.2, 1.3, .5, 1) both; }
+  .panel.con-js article + article { animation-delay: .09s; }
+  @keyframes sube { from { transform: translateY(28px); opacity: 0; } }
+  @media (min-width: 760px) { .dias .largo { display: inline; } .dias .corto { display: none; } }
+</style>
+
+<script>
+  type Reunion = { d: number; titulo: string; inicios: string[]; ultimo: string[]; omitePrimero: boolean };
+  const DIA = 864e5;
+  const nombres = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+  const caja = document.getElementById('proxima')!;
+  const { reuniones, sinReunion } = JSON.parse(caja.dataset.horarios!) as { reuniones: Reunion[]; sinReunion: string[] };
+  const poner = (id: string, texto: string) => { document.getElementById(id)!.textContent = texto; };
+
+  // Hora de Bogotá (UTC-5 todo el año), sin importar dónde esté el visitante. Se lee con getters UTC.
+  const ahora = () => Date.now() - 5 * 36e5;
+  const minutos = (h: string) => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
+  const hora = (m: number) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'a' : 'p'}. m.`;
+
+  function proxima() {
+    const n = ahora();
+    const hoy = Math.floor(n / DIA) * DIA;
+    for (let i = 0; i < 60; i++) {
+      const f = new Date(hoy + i * DIA);
+      if (sinReunion.includes(f.toISOString().slice(0, 10))) continue;
+      const esUltimo = new Date(+f + 7 * DIA).getUTCMonth() !== f.getUTCMonth();
+      const lista = reuniones
+        .filter((r) => r.d === f.getUTCDay() && !(r.omitePrimero && f.getUTCDate() <= 7))
+        .flatMap((r) => [...r.inicios, ...(esUltimo ? r.ultimo : [])].map((h) => ({ r, m: minutos(h), t: +f + minutos(h) * 6e4, f, i })))
+        .filter((o) => o.t > n)
+        .sort((a, b) => a.t - b.t);
+      if (lista.length) return lista[0];
+    }
+    return null;
+  }
+
+  function reloj() {
+    const p = proxima();
+    caja.hidden = !p;
+    if (!p) return;
+    const s = Math.floor((p.t - ahora()) / 1000);
+    const cuando = p.i === 0 ? 'Hoy' : p.i === 1 ? 'Mañana'
+      : p.i < 7 ? nombres[p.r.d] : `${nombres[p.r.d]} ${p.f.getUTCDate()} de ${p.f.toLocaleDateString('es-CO', { month: 'long', timeZone: 'UTC' })}`;
+    poner('proxima-titulo', p.r.titulo);
+    poner('proxima-cuando', `${cuando}, ${hora(p.m)}`);
+    const partes: [number, string][] = [[Math.floor(s / 86400), 'días'], [Math.floor(s / 3600) % 24, 'horas'], [Math.floor(s / 60) % 60, 'min'], [s % 60, 'seg']];
+    document.getElementById('cuenta')!.innerHTML = partes
+      .filter((v, i) => i > 0 || v[0] > 0)
+      .map(([n, t]) => `<div><b>${n}</b>${n === 1 ? { días: 'día', horas: 'hora' }[t] ?? t : t}</div>`).join('');
+  }
+  reloj();
+  setInterval(reloj, 1000);
+
+  const dias = document.getElementById('dias')!;
+  const paneles = document.querySelectorAll<HTMLElement>('[data-panel]');
+  const ver = (d: string) => {
+    dias.querySelectorAll<HTMLElement>('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dia === d)));
+    paneles.forEach((p) => { p.hidden = p.dataset.panel !== d; });
+  };
+  dias.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('button');
+    if (b) ver(b.dataset.dia!);
+  });
+  dias.hidden = false;
+  paneles[0].parentElement!.classList.add('con-js');
+  ver(String(proxima()?.r.d ?? 0));
+</script>
