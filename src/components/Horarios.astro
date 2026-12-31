@@ -40,6 +40,7 @@ const hora = (h: Horario) => (h.receso ? 'En receso' : h.porConfirmar ? 'Por con
       ))}
     </div>
     <div class="panel" aria-live="polite">
+      <p class="cambio" id="cambio" hidden></p>
       {orden.map((d) => {
         const s = siguiente(d);
         return (
@@ -109,6 +110,7 @@ const hora = (h: Horario) => (h.receso ? 'En receso' : h.porConfirmar ? 'Por con
   .panel.con-js .nombre-dia, .panel:not(.con-js) .vacio { display: none; }
   .panel h3 { font: 400 28px/1.1 var(--font-titulo); }
   .panel .hora { font-size: 22px; font-weight: 800; color: var(--color-celeste-texto); margin: 6px 0 8px; }
+  .panel .cambio { background: var(--color-cielo); border-radius: 16px 16px 16px 4px; padding: 14px 18px; margin-bottom: 24px; font-weight: 700; }
   .panel .nota { font-weight: 700; margin-top: 8px; }
   .panel a { text-decoration: underline; text-underline-offset: 4px; }
   .panel.con-js article { animation: sube .5s cubic-bezier(.2, 1.3, .5, 1) both; }
@@ -183,6 +185,16 @@ const hora = (h: Horario) => (h.receso ? 'En receso' : h.porConfirmar ? 'Por con
   const ver = (d: string) => {
     dias.querySelectorAll<HTMLElement>('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dia === d)));
     paneles.forEach((p) => { p.hidden = p.dataset.panel !== d; });
+    // Si la próxima fecha de ese día tiene un horario distinto, se avisa antes del horario habitual
+    const hoy = Math.floor(ahora() / DIA) * DIA;
+    const f = new Date(hoy + ((Number(d) - new Date(hoy).getUTCDay() + 7) % 7) * DIA);
+    const fecha = f.toISOString().slice(0, 10);
+    const nombre = `${nombres[Number(d)].toLowerCase()} ${f.getUTCDate()} de ${f.toLocaleDateString('es-CO', { month: 'long', timeZone: 'UTC' })}`;
+    const lista = especiales[fecha]?.map((e) => `${e.inicios.map((h) => hora(minutos(h))).join(' y ')}, ${e.titulo}`).join('; ');
+    const texto = lista ? `Este ${nombre}: ${lista}. El horario habitual es este:`
+      : sinReunion.includes(fecha) ? `Este ${nombre} no hay reunión. El horario habitual es este:` : '';
+    poner('cambio', texto);
+    document.getElementById('cambio')!.hidden = !texto;
   };
   dias.addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLElement>('button');
