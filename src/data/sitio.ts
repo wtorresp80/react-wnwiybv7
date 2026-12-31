@@ -119,7 +119,10 @@ export const diasSinReunion: string[] = [
 // Fechas con un horario distinto al habitual. Lo que pongas aquí reemplaza las reuniones de ese día.
 export const fechasEspeciales: Record<string, { titulo: string; inicios: string[] }[]> = {
   '2026-12-27': [{ titulo: 'Reunión Dominical', inicios: ['07:00', '10:30'] }],
-  '2026-12-31': [{ titulo: 'Servicio de cierre de año', inicios: ['18:00'] }],
+  '2026-12-31': [
+    { titulo: 'En gratitud a Dios', inicios: ['19:00'] },
+    { titulo: 'Vigilia de fin de año', inicios: ['21:00'] },
+  ],
 };
 
 // Aviso sobre los horarios. Cada línea se oculta sola después de su fecha `hasta`, y el aviso
@@ -130,7 +133,8 @@ export const avisoHorarios: { titulo: string; lineas: { hasta: string; cuando: s
     { hasta: '2026-12-26', cuando: 'Sábado 26 de diciembre', que: 'No hay reuniones' },
     { hasta: '2026-12-27', cuando: 'Domingo 27 de diciembre', que: '7:00 a. m. y 10:30 a. m. No hay reunión en la tarde' },
     { hasta: '2026-12-29', cuando: 'Martes 29 de diciembre', que: 'No hay reunión' },
-    { hasta: '2026-12-31', cuando: 'Jueves 31 de diciembre', que: 'Servicio de cierre de año, 6:00 p. m.' },
+    { hasta: '2026-12-31', cuando: 'Jueves 31 de diciembre, 7:00 p. m. a 8:30 p. m.', que: 'En gratitud a Dios' },
+    { hasta: '2026-12-31', cuando: 'Jueves 31 de diciembre, 9:00 p. m. a 12:00 a. m.', que: 'Vigilia y recibiendo el año 2027 en la presencia de Dios' },
     { hasta: '2027-01-02', cuando: 'Sábado 2 de enero', que: 'No hay reuniones' },
     { hasta: '2027-01-03', cuando: 'Domingo 3 de enero', que: '7:00 a. m. y 10:30 a. m.' },
     { hasta: '2027-01-09', cuando: 'Del lunes 4 al sábado 9 de enero', que: 'No hay reuniones' },
